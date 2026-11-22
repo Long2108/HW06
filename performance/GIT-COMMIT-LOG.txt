@@ -1,0 +1,7 @@
+# Local commit log for HW05 artifacts
+
+- `257aee9` — Add HW05 performance test plans and skill
+- `6d63177` — Record HW05 performance runs and analysis
+
+These commits are local only; nothing was pushed to a remote repository.
+- `93aba56` — Add HW05 narration guide and commit log
