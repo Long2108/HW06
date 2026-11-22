@@ -6,6 +6,7 @@
   "http_status_counts": {
     "200": 2170
   },
+  "failed_requests_from_raw_samples": 0,
   "http_req_failed_rate": 0,
   "request_rate_per_second": 4.011593016510841,
   "iteration_count": 434,
@@ -27,6 +28,48 @@
     "p95": 4.5133,
     "p99": 5.6907,
     "max": 33.9578
+  },
+  "endpoint_latency_ms": {
+    "http://127.0.0.1:3000/api/cart": {
+      "requests": 434,
+      "avg": 0.4362997695852534,
+      "p50": 0.5068,
+      "p95": 0.9921,
+      "p99": 1.2251,
+      "max": 2.5301
+    },
+    "http://127.0.0.1:3000/api/checkout": {
+      "requests": 434,
+      "avg": 4.129008986175116,
+      "p50": 4.0188,
+      "p95": 5.6406,
+      "p99": 7.0301,
+      "max": 8.5964
+    },
+    "http://127.0.0.1:3000/api/login": {
+      "requests": 434,
+      "avg": 1.1665304147465438,
+      "p50": 1.0055,
+      "p95": 1.5434,
+      "p99": 1.9613,
+      "max": 33.9578
+    },
+    "http://127.0.0.1:3000/api/products/1": {
+      "requests": 434,
+      "avg": 0.6590182027649769,
+      "p50": 0.5313,
+      "p95": 1.1081,
+      "p99": 1.3904,
+      "max": 3.0682
+    },
+    "http://127.0.0.1:3000/api/products?search=Pro": {
+      "requests": 434,
+      "avg": 0.6481935483870968,
+      "p50": 0.5309,
+      "p95": 1.0694,
+      "p99": 1.2606,
+      "max": 2.1038
+    }
   },
   "checks_pass": 3906,
   "checks_fail": 0,

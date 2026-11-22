@@ -1,3 +1,4 @@
 runtime/
 tools/
 __pycache__/
+*.zip

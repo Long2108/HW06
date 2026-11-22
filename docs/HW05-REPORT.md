@@ -1,112 +1,108 @@
-# HW05 — Performance Testing Report
+# HW05 — Báo cáo kiểm thử hiệu năng
 
-> Student: Vũ Hoàng Long (23120058)
-> Status: four profiles executed on an isolated backend copy. Review the evidence and complete student-only video, link and HW04 cross-check items before submission.
+> Sinh viên: Vũ Hoàng Long (23120058)  
+> Trạng thái: đã chạy bốn cấu hình trên bản sao backend tách biệt. Trước khi nộp, sinh viên cần xem lại minh chứng, tự ghi hình video, bổ sung liên kết và đối chiếu máy với HW04.
 
-## 1. SUT and scope
+## 1. Hệ thống và phạm vi
 
-SUT is the supplied EShop backend, Node.js/Express with SQLite, default API base `http://localhost:3000`. The assignment asks for one identical end-to-end workflow across Load, Stress and Spike, covering authentication, read-heavy product access and transactional cart/checkout traffic.
+Đối tượng kiểm thử (SUT) là backend EShop được cung cấp, chạy Node.js/Express với SQLite; API mặc định tại `http://localhost:3000`. Đề bài yêu cầu dùng cùng một luồng nghiệp vụ xuyên suốt Load, Stress và Spike, bao gồm xác thực, đọc sản phẩm và thao tác giỏ hàng/checkout.
 
-| Group | Requests in workflow | Source observation |
+| Nhóm | Request trong luồng | Ghi chú từ mã nguồn |
 |---|---|---|
-| Auth-heavy | `POST /api/login` | Valid seeded test user; no failed logins in workload. |
-| Read-heavy | `GET /api/products?search=Pro`, `GET /api/products/{id}` | Search and detail requests exercise listing and product lookup. |
-| Transactional | `POST /api/cart`, `POST /api/checkout` | Cart write and order creation. Checkout body uses a fixed demo total as the API accepts client total directly. |
+| Nặng về xác thực | `POST /api/login` | Tài khoản seed hợp lệ; không tạo đăng nhập sai trong tải thử. |
+| Nặng về đọc | `GET /api/products?search=Pro`, `GET /api/products/{id}` | Tìm kiếm và xem chi tiết sản phẩm. |
+| Giao dịch | `POST /api/cart`, `POST /api/checkout` | Ghi giỏ hàng và tạo đơn. API checkout nhận tổng tiền cố định do client gửi. |
 
-The workflow is intentionally the same in each profile. One CSV row supplies the credentials, product ID, quantity and shipping address. Add distinct seeded accounts only if a safe, reproducible setup is available; sharing one account is a design limitation.
+Mọi cấu hình dùng cùng luồng. Một dòng CSV cung cấp thông tin đăng nhập, mã sản phẩm, số lượng và địa chỉ giao hàng. Toàn bộ VU dùng chung một tài khoản nên không mô phỏng khách hàng độc lập; đây là giới hạn của thiết kế hiện tại.
 
-## 2. Plans and design rationale
+## 2. Kịch bản và lý do thiết kế
 
-The runnable files are under `performance/plans/`. All call `workflow.js` and use the same assertions on status, token/order presence and response shape.
+Các tệp chạy được nằm trong `performance/plans/`. Cả ba đều gọi `workflow.js` và dùng cùng kiểm tra trạng thái, token/mã đơn và cấu trúc phản hồi.
 
-| Scenario | VUs and duration | Purpose | Report view |
+| Kịch bản | VU và thời lượng | Mục đích | Dạng báo cáo |
 |---|---|---|---|
-| Load | Ramp 1→5 over 2 min, hold 5 for 5 min, ramp down 2 min. Think time 1 s between API steps. | Conservative nominal load to establish baseline on unknown hardware. | Endpoint HTML view (`load-view.html`) plus raw CSV. |
-| Stress | Step 1→5→10→20→30 VUs, ramp stages 2/3/3/3 min, then 2 min down. | Find degradation point gradually; stop at instability and record the last safe stage. | Aggregate summary JSON (`stress-summary.json`). |
-| Spike | 1→2 VUs in 30 s, jump to 30 in 10 s, hold 2 min, fall to 2 in 10 s, recover 1 min, ramp down. | Observe rapid surge and recovery using the same business path. | Console summary (`spike-console.txt`). |
+| Load | Tăng 1→5 trong 2 phút, giữ 5 trong 5 phút, giảm trong 2 phút; nghỉ 1 giây giữa các API. | Đo tải nền thận trọng trên máy chưa biết trước. | Báo cáo HTML theo endpoint và CSV thô. |
+| Stress | Tăng theo nấc 1→5→10→20→30 VU; các giai đoạn 2/3/3/3 phút, sau đó giảm 2 phút. | Tìm dấu hiệu suy giảm theo từng nấc và ghi mức cuối đã thử. | JSON tổng hợp. |
+| Spike | Từ 1→2 VU trong 30 giây, nhảy lên 30 trong 10 giây, giữ 2 phút, giảm về 2 trong 10 giây, quan sát hồi phục 1 phút rồi giảm tải. | Quan sát phản ứng trước đợt tăng tải nhanh và quá trình hồi phục. | Kết quả console. |
 
-These are starting parameters, not claims about production traffic. Start with the Load run and lower the peak if the local service or machine shows errors, resource saturation or runaway database growth. Current assertions and thresholds (`p95 < 1s` load, `<2s` stress/spike, error rate below 1%/5%) are provisional guardrails and must be revised against measured baseline and course guidance.
+Đây là thông số khởi đầu, không đại diện lưu lượng production. Nên chạy Load trước và giảm đỉnh nếu dịch vụ/máy báo lỗi, cạn tài nguyên hoặc database tăng bất thường. Các ngưỡng ban đầu (`p95 < 1s` cho Load, `<2s` cho Stress/Spike, tỷ lệ lỗi dưới 1%/5%) chỉ là giới hạn tham khảo; cần đánh giá lại theo baseline thực đo và hướng dẫn môn học.
 
-### Human review of AI-generated design
+### Rà soát của người học đối với thiết kế AI
 
-The common workflow was reviewed against actual routes in `backend/server.js`. Earlier plausible but unsafe design choices would include repeated bad passwords (the implementation adds two attempts per failure and sets a 3-minute lock), a generic “add to cart” assumption (the route only appends arbitrary JSON to in-memory state), or claiming checkout verifies the cart (it does not). The plan therefore uses correct credentials and calls the exact routes. A one-row CSV is simple but causes all VUs to share one user; that can serialize/contend on SQLite and does not model independent customers. The checkout endpoint stores a client-supplied total and the script cannot prove transactional correctness. This is a measurement of the code as provided, not a validated checkout business flow.
+Luồng chung đã được đối chiếu với route trong `backend/server.js`. Một số lựa chọn có vẻ hợp lý nhưng không an toàn nếu chưa đọc mã: dùng mật khẩu sai lặp lại (mỗi lần sai cộng hai lượt và khóa 3 phút), giả định endpoint thêm giỏ có ngữ nghĩa chuẩn (thực tế chỉ nối JSON tùy ý vào bộ nhớ), hoặc cho rằng checkout kiểm chứng giỏ (không có). Vì vậy kế hoạch dùng thông tin đăng nhập hợp lệ và gọi đúng route. Một dòng CSV khiến mọi VU dùng chung tài khoản; điều này có thể gây tranh chấp SQLite và không đại diện khách hàng độc lập. Endpoint checkout lưu tổng tiền do client gửi, nên script không chứng minh tính đúng đắn nghiệp vụ. Đây là phép đo mã hiện có, không phải xác nhận checkout đúng nghiệp vụ.
 
-## 3. Execution protocol and evidence to capture
+## 3. Quy trình chạy và minh chứng
 
-1. Record hostname, CPU, RAM, OS, Node and k6 versions. Capture Windows Task Manager (backend `node` process CPU/memory) and `dxdiag`/system specs in the same period as each run. Store original screenshots in `performance/evidence/`.
-2. Use a disposable copy of `backend/database.sqlite`; do not run `node database.js` against the working database unless you deliberately want its destructive drop-and-reseed behavior. Start backend and verify it is healthy.
-3. Run Load, inspect logs and resource trend. Only then run Stress and Spike with recovery between runs. Preserve raw output and exact commands. Keep the backend monitor visible alongside k6 in a genuine screenshot for each scenario.
-4. If a test intentionally triggers lockout, stop traffic and document recovery. In this SUT, a successful login resets `login_attempts`/`locked_until`; alternatively restart against a reset disposable database. The prepared plans avoid wrong passwords.
-5. Soak test: after selecting the last stable load from actual Stress results, sustain it for 10 minutes. This run used 30 VUs (the highest tested stage) and recorded 29.935 RPS, zero failed requests, p95 6.135 ms and 69.80 MB peak Node working set. Working set grew from 47.91 MB to 69.80 MB during the run, so 30 VUs/29.935 RPS is the observed stable test ceiling for this 10-minute window, not a hardware maximum; the cart grows in process memory and was not cleared.
-6. Record the required >=6-minute unlisted YouTube demo with k6 and the resource monitor simultaneously visible and the student's own Vietnamese narration. Add its URL after upload.
+1. Ghi hostname, CPU, RAM, hệ điều hành, phiên bản Node và k6. Chụp Task Manager cho tiến trình backend `node` và lưu thông tin hệ thống trong `performance/evidence/`.
+2. Dùng bản sao dùng một lần của `backend/database.sqlite`; không chạy `node database.js` trên database đang dùng vì lệnh này xóa và tạo lại bảng. Khởi động backend rồi xác nhận dịch vụ hoạt động.
+3. Chạy Load và xem log, tài nguyên; sau đó mới chạy Stress và Spike, để dịch vụ hồi phục giữa các lượt. Lưu output thô và lệnh chính xác. Ảnh cho từng lượt cần thể hiện minh chứng thật.
+4. Nếu cố ý kiểm tra khóa tài khoản, dừng tải và ghi cách khôi phục. Đăng nhập thành công sẽ đặt lại `login_attempts`/`locked_until`; hoặc chạy lại trên database tách biệt đã seed lại. Các kịch bản hiện tại không dùng mật khẩu sai.
+5. Soak được chạy ở mức 30 VU, là nấc cao nhất trong Stress: 29,935 RPS, không request lỗi, p95 6,135 ms, working set Node tối đa 69,80 MB. Bộ nhớ tăng từ 47,91 lên 69,80 MB trong 10 phút. Vì vậy đây là mức tải ổn định quan sát được trong cửa sổ 10 phút, không phải giới hạn phần cứng; giỏ hàng tăng trong bộ nhớ tiến trình và không được xóa.
+6. Đề bài yêu cầu video YouTube không công khai dài ít nhất 6 phút, hiển thị k6 và bộ theo dõi tài nguyên, có giọng thuyết minh tiếng Việt của sinh viên. Thêm URL sau khi tự ghi và tải video.
 
-### Actual run results (computed from preserved artifacts)
+### Kết quả các lượt chạy (tính từ artifact đã lưu)
 
-| Scenario | Start/end time | VUs | Requests | RPS | p50 | p95 | p99 | Error rate | Backend peak memory | Artifact path |
+| Kịch bản | Thời gian bắt đầu/kết thúc | VU | Request | RPS | p50 | p95 | p99 | Tỷ lệ lỗi | Bộ nhớ backend tối đa | Artifact |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Load | 2026-11-23 01:03–01:12 +07 | 5 | 2,170 | 4.012 | 0.874 ms | 4.513 ms | 5.691 ms | 0% | 62.94 MB | `performance/results/load-raw.csv` |
-| Stress | 2026-11-23 00:40–00:53 +07 | 30 | 10,490 | 13.426 | 0.543 ms | 4.083 ms | 4.678 ms | 0% | 65.77 MB | `performance/results/stress-raw.csv` |
-| Spike | 2026-11-23 01:13–01:17 +07 | 30 | 4,155 | 17.281 | 0.539 ms | 4.121 ms | 4.857 ms | 0% | 74.34 MB | `performance/results/spike-raw.csv` |
-| Soak (10 min) | 2026-11-23 01:18–01:28 +07 | 30 | 18,000 | 29.935 | 0.533 ms | 6.135 ms | 13.588 ms | 0% | 69.80 MB | `performance/results/soak-raw.csv` |
+| Load | 2026-11-23 01:03–01:12 +07 | 5 | 2.170 | 4,012 | 0,874 ms | 4,513 ms | 5,691 ms | 0% | 62,94 MB | `performance/results/load-raw.csv` |
+| Stress | 2026-11-23 00:40–00:53 +07 | 30 | 10.490 | 13,426 | 0,543 ms | 4,083 ms | 4,678 ms | 0% | 65,77 MB | `performance/results/stress-raw.csv` |
+| Spike | 2026-11-23 01:13–01:17 +07 | 30 | 4.155 | 17,281 | 0,539 ms | 4,121 ms | 4,857 ms | 0% | 74,34 MB | `performance/results/spike-raw.csv` |
+| Soak (10 phút) | 2026-11-23 01:18–01:28 +07 | 30 | 18.000 | 29,935 | 0,533 ms | 6,135 ms | 13,588 ms | 0% | 69,80 MB | `performance/results/soak-raw.csv` |
 
-No HTTP or functional-check failures occurred in these profiles. Source-review defects and their scope are recorded separately in `BUG-FINDINGS.md`; no public issue was filed because the target repository/issue destination was not specified.
+Không có request HTTP hay kiểm tra chức năng nào thất bại trong bốn cấu hình. Phát hiện khi rà mã nguồn được ghi riêng tại `BUG-FINDINGS.md`; chưa tạo issue công khai vì chưa có địa chỉ kho mã/đích đăng được chỉ định.
 
-## 4. AI log analysis and critique
+## 4. Phân tích log bằng AI và nhận diện khả năng đọc nhầm
 
-See `AI-ANALYSIS.md` for the prompt, computed metrics and optimization review. For every AI claim, verify the exact metric and aggregation from raw samples; distinguish request count, iteration count, checks, HTTP failures and threshold flags.
+Xem `AI-ANALYSIS.md` để biết prompt, metric đã tính và đánh giá tối ưu. Cần kiểm chứng từng nhận định AI với dữ liệu thô, phân biệt số request, iteration, check, lỗi HTTP và cờ ngưỡng.
 
-| AI/reader risk | Raw evidence/value | Correct reading | Why it was misleading |
+| Nguy cơ đọc nhầm | Bằng chứng thô | Cách hiểu đúng | Vì sao dễ gây nhầm |
 |---|---|---|---|
-| Interpret `http_req_failed.fails=10490` as failed HTTP requests | Stress raw CSV has 10,490 request rows with status 200 and 10,490 `http_req_failed` samples equal to 0. | Actual failed-request rate is 0; the Rate summary's `fails` count corresponds to false samples. | Field names in legacy summary JSON invite inversion; compare the rate and raw records. |
-| Interpret Stress threshold boolean `false` as failure | Stress p95=4.083 ms against `<2000 ms`; failed rate=0 against `<0.05`; run exit code 0. | `false` means the threshold was not exceeded, so it passed. | Legacy JSON boolean semantics are easy to invert. |
+| Đọc `http_req_failed.fails=10490` là có request HTTP thất bại | CSV Stress có 10.490 dòng request, tất cả status 200; 10.490 mẫu `http_req_failed` đều bằng 0. | Tỷ lệ request lỗi thực tế bằng 0; trường `fails` của Rate đếm mẫu có giá trị false. | Tên trường trong JSON summary cũ dễ làm đảo nghĩa; cần so tỷ lệ với bản ghi thô. |
+| Đọc cờ threshold Stress `false` là thất bại | p95 Stress = 4,083 ms so với `<2000 ms`; tỷ lệ lỗi = 0 so với `<0.05`; k6 thoát mã 0. | `false` nghĩa là điều kiện ngưỡng không bị vi phạm, nên đạt. | Quy ước boolean của JSON cũ dễ bị hiểu ngược. |
 
-### AI critique (mandatory 200–300 words)
+### Nhận xét AI (yêu cầu 200–300 từ)
 
-See `AI-CRITIQUE.md` (student review and personalization still required).
+Xem `AI-CRITIQUE.md` (sinh viên cần đọc và cá nhân hóa trước khi nộp).
 
-### Optimization recommendations to assess
+### Đánh giá hướng tối ưu
 
-| Idea | Initial source-based assessment | Evidence needed |
+| Ý tưởng | Nhận định ban đầu từ mã nguồn | Bằng chứng cần có |
 |---|---|---|
-| Add indexes | Plausible only after examining query plan and measured bottleneck. Current tables have few seeded rows; scale data before attributing latency to missing indexes. | `EXPLAIN QUERY PLAN`, representative larger dataset and before/after run. |
-| SQLite WAL | Feasible SQLite configuration to improve reader/writer coexistence, but not automatically a fix; it changes durability/concurrency trade-offs. | Confirm SQLite driver behavior, disk and lock metrics; benchmark before/after under same load. |
-| Connection pool | Generic recommendation is not directly applicable as stated: `sqlite3` here is file-based and connection/pool behavior differs from a network DB pool. Assess serialized write contention and driver configuration first. | Driver-specific documentation and measured queue/lock evidence. |
-| Correct checkout totals and persist cart | Necessary functional remediation visible in code, but not a performance optimization claim. Fix separately and rerun correctness/performance tests. | Regression tests and checkout API design. |
+| Thêm index | Chỉ nên làm sau khi xem query plan và xác định bottleneck. Bảng hiện có ít dữ liệu seed; cần tăng dữ liệu trước khi kết luận thiếu index. | `EXPLAIN QUERY PLAN`, dữ liệu lớn đại diện và lượt đo trước/sau. |
+| SQLite WAL | Có thể thử để cải thiện khả năng đọc/ghi đồng thời, nhưng không chắc chắn hiệu quả và ảnh hưởng chế độ journal/độ bền. | Xác nhận hành vi driver SQLite, đo đĩa và lock; benchmark cùng tải. |
+| Connection pool | Khuyến nghị pool cho DB mạng không áp dụng nguyên xi cho `sqlite3` dạng file. Trước hết đánh giá tranh chấp ghi và cấu hình driver. | Tài liệu driver và số đo hàng đợi/lock. |
+| Tính lại tổng checkout và lưu/xóa giỏ đúng cách | Đây là sửa lỗi chức năng nhìn thấy trong mã, không nên gọi là tối ưu hiệu năng. Tách riêng rồi kiểm thử lại. | Kiểm thử hồi quy và thiết kế API checkout. |
 
-## 5. Continuous performance-testing proposal (G9.6)
+## 5. Đề xuất kiểm thử hiệu năng liên tục (G9.6)
 
-On every commit, run unit/integration checks and a short low-VU smoke performance profile against an isolated seeded database. Run the full Load/Stress profiles on main/nightly or when changes touch API, database/schema, auth, cart, checkout or dependencies. Store raw metrics and environment metadata as CI artifacts. Compare p95 by endpoint against a rolling baseline for the same runner and data volume; flag when p95 worsens by both a practical margin (e.g. 20%) and an absolute minimum (to suppress noise), or when error rate crosses a fixed limit. Repeat a flagged run before failing the pipeline; retain the first result as evidence. Use pinned runners and controlled data to reduce variance.
+Mỗi commit nên chạy kiểm tra unit/integration và profile smoke hiệu năng ngắn, ít VU, trên database seed tách biệt. Chạy Load/Stress đầy đủ trên nhánh chính/theo lịch hoặc khi thay đổi API, database/schema, xác thực, giỏ hàng, checkout hay dependency. Lưu metric thô và thông tin môi trường thành artifact CI. So sánh p95 theo endpoint với baseline cuốn chiếu của cùng runner và quy mô dữ liệu; đánh dấu khi p95 xấu đi vượt cả ngưỡng thực dụng (ví dụ 20%) lẫn mức tuyệt đối tối thiểu để giảm nhiễu, hoặc tỷ lệ lỗi vượt giới hạn cố định. Chạy lại một lần trước khi đánh fail; giữ cả kết quả đầu làm bằng chứng. Cố định runner và dữ liệu để giảm sai khác.
 
 ```mermaid
 flowchart LR
-  A[Commit / PR] --> B[Detect API, DB, dependency changes]
-  B --> C{Performance relevant?}
-  C -- No --> D[Unit + integration checks]
-  C -- Yes --> E[Create isolated seeded DB]
-  E --> F[Warm-up + short k6 smoke]
-  F --> G[Collect raw metrics + CPU/RAM]
-  G --> H[Compare endpoint p95 and errors to baseline]
-  H --> I{Regression over tolerance?}
-  I -- No --> J[Publish artifacts; pass]
-  I -- Yes --> K[Repeat once on same runner]
-  K --> L{Repeat confirms?}
-  L -- No --> M[Mark noisy; retain evidence]
-  L -- Yes --> N[Fail/check required; attach diff and artifacts]
+  A[Commit / PR] --> B[Phát hiện thay đổi API, DB, dependency]
+  B --> C{Có liên quan hiệu năng?}
+  C -- Không --> D[Unit + integration]
+  C -- Có --> E[Tạo DB seed tách biệt]
+  E --> F[Warm-up + k6 smoke ngắn]
+  F --> G[Thu metric thô + CPU/RAM]
+  G --> H[So p95 endpoint và lỗi với baseline]
+  H --> I{Regression vượt ngưỡng?}
+  I -- Không --> J[Lưu artifact; đạt]
+  I -- Có --> K[Chạy lại trên cùng runner]
+  K --> L{Lần chạy lại xác nhận?}
+  L -- Không --> M[Đánh dấu nhiễu; giữ minh chứng]
+  L -- Có --> N[Đánh fail; đính kèm diff và artifact]
 ```
 
-Trade-offs: full stress tests on every commit consume CI time and shared runner capacity, so the proposal uses a fast gated smoke and scheduled/dependency-triggered deeper runs. Thresholds that are too tight create false alarms from noisy hosts; thresholds that are too loose miss gradual regressions. Repeating confirmed failures reduces false positives but adds latency and cost. A baseline must be versioned with the runner, database size, seed and k6 version, otherwise apparent p95 changes may be environment changes.
+Đánh đổi: chạy Stress đầy đủ mỗi commit tốn thời gian CI và tài nguyên runner dùng chung. Vì vậy đề xuất dùng smoke nhanh có điều kiện và chạy sâu theo lịch/khi thay đổi liên quan. Ngưỡng quá chặt tạo cảnh báo giả trên máy nhiễu; quá lỏng thì bỏ sót suy giảm. Chạy lại để xác nhận giảm báo động giả nhưng tăng độ trễ/chi phí. Baseline phải đi cùng runner, kích thước database, seed và phiên bản k6; nếu không, khác biệt môi trường có thể bị nhầm là regression.
 
-## 6. Submission checklist
+## 6. Danh sách trước khi nộp
 
-- [ ] Confirm the date suffix matches the final plan preparation date.
-- [x] Run Load, Stress, Spike and 10-minute Soak; preserve raw outputs and report views.
-- [x] Add genuine screenshots for each scenario, hardware report/spec table and 10-minute Soak measurements.
-- [ ] Record/upload >=6 min narrated Vietnamese demo and insert unlisted URL.
-- [x] Prepare AI analysis, 282-word critique, and audit from preserved prompts/outputs; student review remains.
-- [ ] Add GitHub repository link, genuine issue links if any, and requested per-step commit log. Do not manufacture test evidence or claim unperformed steps.
-- [ ] Export the final report to PDF and create the ZIP with the required filename only after all required evidence exists.
-- [x] Include provisional evidence-based self-assessment and summary README.
-
-
-
-
+- [ ] Xác nhận hậu tố ngày trong tên plan đúng ngày chuẩn bị cuối.
+- [x] Chạy Load, Stress, Spike và Soak 10 phút; lưu raw output và báo cáo.
+- [x] Lưu ảnh thật cho từng cấu hình, thông tin máy và số liệu Soak.
+- [ ] Tự ghi/tải video thuyết minh tiếng Việt ít nhất 6 phút và thêm URL không công khai.
+- [x] Chuẩn bị phân tích AI, critique 282 từ và audit theo prompt/output đã lưu; sinh viên vẫn cần xem lại.
+- [ ] Thêm liên kết GitHub, issue thật nếu có và commit log theo yêu cầu; không tạo bằng chứng giả.
+- [ ] Xuất PDF cuối và tạo ZIP theo đúng tên quy định sau khi có đủ minh chứng.
+- [x] Có tự đánh giá tạm thời dựa trên minh chứng và README tổng kết.

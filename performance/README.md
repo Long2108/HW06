@@ -1,25 +1,25 @@
-# HW05 Performance Testing — EShop
+# HW05 — Kiểm thử hiệu năng EShop
 
-This is an executable starting package built from the supplied EShop source. Student: Vũ Hoàng Long (23120058). The date suffix `20261123` is the plan preparation date; refresh it if you rename/rebuild the plans on another date.
+Đây là bộ kịch bản chạy được, xây dựng từ mã nguồn EShop được cung cấp. Sinh viên: Vũ Hoàng Long (23120058). Hậu tố ngày `20261123` là ngày chuẩn bị plan; cập nhật nếu đổi tên/tạo lại plan vào ngày khác.
 
-## What is included
+## Thành phần
 
-- `plans/`: Load, Stress and Spike k6 plans, all using the same end-to-end workflow in `workflow.js`.
-- `data/users.csv`: CSV-backed login, product, quantity and shipping-address input. The supplied seed account is used; do not add failed logins to this workload.
-- `results/`: destination for raw metric output and generated summaries. Empty until you run the plans.
-- `evidence/`: destination for genuine screenshots, host specs, and notes from local execution.
+- `plans/`: kịch bản k6 Load, Stress, Spike dùng chung workflow đầu-cuối trong `workflow.js`.
+- `data/users.csv`: dữ liệu CSV gồm đăng nhập, sản phẩm, số lượng và địa chỉ giao hàng. Dùng tài khoản seed; không thêm đăng nhập sai vào tải thử này.
+- `results/`: CSV thô, báo cáo sinh tự động, summary và telemetry của các lượt đã chạy.
+- `evidence/`: ảnh chụp thật, cấu hình máy và ghi chú chạy cục bộ.
 
-Read `../docs/HW05-REPORT.md` for the source-based endpoint mapping, human review, known SUT limitations, run protocol, evidence checklist, analysis template and CI proposal. `../docs/AI-AUDIT.md` is the audit appendix for this session.
+Xem `../docs/HW05-REPORT.md` để biết endpoint, đánh giá mã nguồn, giới hạn SUT, quy trình chạy, checklist minh chứng, phân tích và đề xuất CI. Phụ lục kiểm toán AI ở `../docs/AI-AUDIT.md`.
 
-## Prerequisites and safety
+## Điều kiện và an toàn
 
-Install k6 separately and confirm `k6 version`. Start the backend per `setup_guide.md`; its `node database.js` command DROPS and recreates tables, so it destroys the current local test data. Do not run it unless you intend to reset that database. These scripts create orders in SQLite and add cart items in backend memory on every iteration. Use a disposable copy of the database and stop runs when the machine or service becomes unstable. Do not expose this demo server to the public internet.
+Cài k6 và xác nhận bằng `k6 version`. Backend chạy theo `setup_guide.md`; lệnh `node database.js` sẽ xóa và tạo lại các bảng, làm mất dữ liệu kiểm thử hiện có. Chỉ chạy nếu chủ động muốn reset database đó. Các kịch bản tạo đơn hàng trong SQLite và thêm mục vào giỏ trong bộ nhớ ở mỗi iteration. Dùng database bản sao dùng một lần và dừng nếu máy/dịch vụ mất ổn định. Không đưa máy chủ demo ra Internet công khai.
 
-The default test email/password are the seeded demo credentials from the repository. The CSV has one row, so all virtual users share one account. Valid logins reset the login-failure counter; no intentional invalid credential traffic is generated. Use a local isolated test instance only.
+Email/mật khẩu thử nghiệm là tài khoản demo seed trong repository. CSV chỉ có một dòng nên mọi VU dùng chung tài khoản. Đăng nhập hợp lệ đặt lại bộ đếm đăng nhập sai; không phát sinh tải đăng nhập sai cố ý. Chỉ chạy trên môi trường cục bộ tách biệt.
 
-## Run from `performance/plans`
+## Chạy từ `performance/plans`
 
- PowerShell examples:
+Ví dụ PowerShell:
 
 ```powershell
 cd performance/plans
@@ -28,12 +28,10 @@ k6 run --out csv=../results/stress-raw.csv --summary-export ../results/stress-ag
 k6 run --out csv=../results/spike-raw.csv 23120058_Spike_20261123.js *> ../results/spike-console.txt
 ```
 
-These yield three distinct report views: Load's endpoint HTML view (build it with `python ../scripts/build-report.py --scenario Load --raw ../results/load-raw.csv --summary ../results/load-summary.json --resources ../results/load-resource.csv --out ../results/load-view.html`), Stress's aggregate JSON view, and Spike's console output. Every run also retains raw per-sample CSV. k6 has no JMeter `.jtl` or HTML dashboard output; submit these raw/equivalent artifacts and explain the tool substitution. The scripts' `handleSummary` outputs also write scenario JSON files. Keep the Stress `--summary-export` path distinct from `stress-summary.json`, or one export can overwrite the other.
+Các artifact đã lưu gồm ba dạng báo cáo: HTML theo endpoint cho Load (`python ../scripts/build-report.py --scenario Load --raw ../results/load-raw.csv --summary ../results/load-summary.json --resources ../results/load-resource.csv --out ../results/load-view.html`), JSON tổng hợp Stress và console Spike. Mỗi lượt có CSV từng mẫu. k6 không xuất định dạng JMeter `.jtl` hay dashboard HTML mặc định; nộp artifact tương đương này và giải thích việc dùng công cụ thay thế. `handleSummary` trong plan cũng ghi JSON theo kịch bản. Giữ đường dẫn `--summary-export` của Stress tách biệt với `stress-summary.json` để tránh ghi đè.
 
-Set `BASE_URL` to target a local clone if needed. `THINK_TIME` is seconds between endpoint calls. The first staged workload is intentionally conservative; execute Load, inspect actual response/error and resource evidence, then decide whether Stress/Spike are safe. Do not treat the initial thresholds as measured SLOs.
+Có thể đặt `BASE_URL` để nhắm tới bản sao cục bộ khác. `THINK_TIME` là số giây nghỉ giữa các API. Tải theo nấc ban đầu được chọn thận trọng; chạy Load, xem response/lỗi/tài nguyên rồi mới quyết định có an toàn để chạy Stress/Spike không. Không coi ngưỡng ban đầu là SLO đã đo.
 
-## No fabricated execution evidence
+## Kết quả thực tế
 
-Plans and templates are prepared, but no performance run, raw log, HTML report, hardware capture, video, GitHub issue, or measured endurance result is included yet. Only add those after you generate them on your machine. Keep the original raw output files intact.
-
-
+Load, Stress, Spike và Soak 10 phút đã chạy xong. CSV thô, summary, báo cáo và số đo tài nguyên đã được lưu trong `results/`. Xem bảng kết quả trong `../docs/HW05-REPORT.md` và tự đánh giá tại `SUBMISSION-README.md`.

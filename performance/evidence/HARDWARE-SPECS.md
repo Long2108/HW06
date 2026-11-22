@@ -1,16 +1,16 @@
-# Hardware and execution environment
+# Phần cứng và môi trường chạy
 
-Captured from this Windows host on 2026-11-23 with DirectX Diagnostic Tool. Full system report: `dxdiag.txt` in this folder.
+Ghi nhận trên máy Windows này vào ngày 2026-11-23 bằng DirectX Diagnostic Tool. Báo cáo hệ thống đầy đủ: `dxdiag.txt` trong thư mục này.
 
-| Item | Observed value |
+| Thành phần | Giá trị ghi nhận |
 |---|---|
-| Hostname | LONGK666 |
-| Manufacturer/model | ASUS / System Product Name |
-| CPU | AMD Ryzen 7 5700X3D, 8 cores / 16 logical CPUs, ~3.2 GHz |
-| RAM | 32,768 MB installed (31.89 GiB reported by Windows) |
-| GPU | NVIDIA GeForce RTX 3070, 8,017 MB dedicated VRAM |
-| OS | Windows 11 Pro 64-bit, build 26200 |
+| Tên máy | LONGK666 |
+| Hãng/model | ASUS / System Product Name |
+| CPU | AMD Ryzen 7 5700X3D, 8 lõi / 16 luồng logic, khoảng 3,2 GHz |
+| RAM | Lắp đặt 32.768 MB (Windows báo 31,89 GiB) |
+| GPU | NVIDIA GeForce RTX 3070, 8.017 MB VRAM chuyên dụng |
+| Hệ điều hành | Windows 11 Pro 64-bit, build 26200 |
 | Backend | Node.js v24.20.0, Express + SQLite |
-| Load generator | k6 v2.4.0 (Windows amd64) |
+| Công cụ tạo tải | k6 v2.4.0 (Windows amd64) |
 
-The project folder does not contain the previous homework deployment record, so I cannot attest whether `LONGK666` matches that earlier hostname. Confirm against the student's HW04 evidence before submission.
+Thư mục dự án không có hồ sơ triển khai homework trước nên chưa thể xác nhận `LONGK666` có trùng hostname HW04 hay không. Hãy đối chiếu với minh chứng HW04 của sinh viên trước khi nộp.

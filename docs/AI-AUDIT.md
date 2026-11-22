@@ -1,49 +1,19 @@
-# AI Audit Report — HW05 (session record)
+# Báo cáo kiểm toán việc dùng AI — HW05
 
-Declaration: I use AI tools for the following tasks.
+**Khai báo:** Tôi đã dùng công cụ AI để hỗ trợ các công việc được ghi dưới đây.
 
-> This records AI assistance and the preserved prompt/output excerpts. Exact wall-clock time is unavailable for the first interactions; it is left unspecified rather than guessed.
+> Tài liệu này ghi lại phần hỗ trợ AI và những trích đoạn prompt/đầu ra còn được lưu. Thời điểm chính xác của một số tương tác đầu không có trong bản hội thoại được lưu nên không tự suy đoán.
 
-## Interaction 1
+## Tương tác 1
 
-- AI tool: OpenAI Codex (GPT-6)
-- Date: 2026-11-22 (Asia/Saigon; time to be completed from session history)
-- User request: “đọc yêu cầu homework 5 rồi thực hiện dựa trên mã nguồn eshop có sẵn trong thư mục”
-- Prompt/process: Read the provided HW05 PDF; distinguish assignment text from user instructions; inspect the EShop source and map the required performance-testing deliverables to actual backend endpoints.
-- AI output: Extracted requirements for one shared end-to-end workflow across Load/Stress/Spike, CSV data, three distinct report views, genuine raw results and hardware/video evidence, soak threshold, AI analysis/critique, CI proposal and audit appendix. Inspected the routes in `backend/server.js`; found login increments failed attempts by two and sets a three-minute lock; cart is in-memory; checkout trusts client `total_amount`; product search interpolates query text. Created k6 plans and CSV data, then ran all four profiles on an isolated database copy. The first reply accurately described the state at that time; later runs and documents are recorded below.
-- Human review required: Confirm correct assessment against the PDF and code; confirm plan filenames; install/use k6; inspect plans; execute locally; preserve genuine outputs; complete the report and audit.
+- Công cụ AI: OpenAI Codex (GPT-6)
+- Ngày: 2026-11-22 (Asia/Saigon; không còn dữ liệu giờ chính xác)
+- Yêu cầu của người dùng: “đọc yêu cầu homework 5 rồi thực hiện dựa trên mã nguồn eshop có sẵn trong thư mục”
+- Quy trình: Đọc PDF HW05, phân biệt yêu cầu bài tập với yêu cầu của người dùng, xem mã EShop và ánh xạ deliverable kiểm thử hiệu năng sang endpoint backend.
+- Công việc/đầu ra AI: Nhận diện yêu cầu dùng chung workflow cho Load/Stress/Spike, dữ liệu CSV, ba dạng báo cáo, kết quả thô và minh chứng máy/video, ngưỡng Soak, phân tích/critique AI, đề xuất CI và phụ lục audit. Xem route trong `backend/server.js`; phát hiện đăng nhập sai cộng hai lượt và khóa ba phút, giỏ lưu trong bộ nhớ, checkout tin `total_amount` do client gửi, tìm kiếm sản phẩm nối chuỗi vào SQL. Tạo kịch bản k6 và CSV; sau đó chạy cả bốn cấu hình trên database bản sao tách biệt. Câu trả lời đầu phản ánh đúng tình trạng ở thời điểm đó; các lượt chạy tiếp theo được ghi bên dưới.
+- Cần người học rà soát: Đối chiếu PDF/mã nguồn, tên plan, kết quả thô, nội dung báo cáo/audit và tự hoàn tất bằng chứng cá nhân.
 
-## AI critique (to be completed after student review)
-
-See `AI-CRITIQUE.md` for the 282-word reflection based on completed runs. Student review and personalization remain necessary.
-
-## Additional interactions
-
-Append each subsequent AI tool interaction with tool name, date/time, exact prompt, unedited AI output and the student's review/correction. Do not backfill fabricated prompts or outputs.
-
-
-
-## Interaction 2
-
-- AI tool: OpenAI Codex (GPT-6)
-- Date: 2026-11-23; exact wall-clock time is not exposed in the preserved conversation transcript.
-- Exact prompt: “làm toàn bộ homework 5, bạn có quyền sử dụng máy tính, mã sinh viên là 23120058, họ tên là Vũ Hoàng Long”
-- AI output / work performed: Applied student name and ID to the plan filenames; installed k6 v2.4.0 from the official Grafana release assets after the winget manifest lookup returned no matching package; used an isolated copy of the backend database because importing `database.js` drops and recreates tables; executed Load, Stress and Spike runs; collected raw CSV and summary outputs; captured Task Manager images and per-second Node working-set/private-memory samples; collected `dxdiag.txt`; created the Skill and a 10-minute Soak plan. Raw outputs are preserved under `performance/results/`, hardware and screenshots under `performance/evidence/`. Soak later completed at 30 VUs for 10 minutes with 18,000 requests, 29.935 req/s and no failed requests.
-- Human review: Verify the student ID/name, hardware hostname against HW04, all CSV/summary values, and student-only video/report steps before submitting.
-
-## Interaction 3 — AI results analysis
-
-- AI tool: OpenAI Codex (GPT-6)
-- Date/time: 2026-11-23 01:27 Asia/Saigon
-- Exact prompt (also in `docs/AI-ANALYSIS.md`): “Analyze the complete k6 raw CSV and summary output for the Load, Stress and Spike runs, plus Soak. Report request count, iteration count, request rate, HTTP status/error rate, p50/p95/p99/max request latency in milliseconds, check pass/fail counts, and sampled backend working-set/private-memory maximum. Distinguish request and iteration units. Inspect any legacy summary threshold fields against the raw samples; do not infer failures from a field name alone. Then suggest thresholds for a follow-up run and assess the proposed SQLite/index/connection-pool optimizations based on the supplied source.”
-- AI output: Produced the three-scenario metric table in `docs/AI-ANALYSIS.md`, identified the 10,490 HTTP 200 Stress rows and zero failure-rate samples, explained the legacy summary's `fails`/threshold labels, and classified indexes/WAL/connection-pool/checkout changes with evidence requirements. This output was checked against the full CSV and k6 exports.
-
-## Interaction 1 — timestamp limitation
-
-- AI tool: OpenAI Codex (GPT-6)
-- Date: 2026-11-22; exact wall-clock time is not exposed in the preserved conversation transcript.
-- Exact prompt: “đọc yêu cầu homework 5 rồi thực hiện dựa trên mã nguồn eshop có sẵn trong thư mục”
-- AI output (verbatim final response):
+### Trích nguyên văn câu trả lời cuối ở tương tác đầu
 
 > Mình đã đọc đề HW05 và chuẩn bị bộ khung bài tập dựa trên mã nguồn EShop. Tài liệu nhận diện được các route thực tế và ghi rõ một số giới hạn của backend: đăng nhập sai cộng 2 lần thử và khóa 3 phút; giỏ hàng lưu trong bộ nhớ; checkout nhận tổng tiền do client gửi.
 >
@@ -57,7 +27,22 @@ Append each subsequent AI tool interaction with tool name, date/time, exact prom
 >
 > Chưa có `k6` trong môi trường, nên mình chưa chạy kịch bản. Vì vậy log, số liệu endurance, ảnh phần cứng, video, AI critique dựa trên số đo thật và commit log vẫn cần được tạo/hoàn thiện; mình để các mục này ở trạng thái TODO, không tạo bằng chứng giả. Tên plan hiện có `STUDENTID` làm chỗ giữ; hãy thay bằng mã sinh viên trước khi chạy. Mình cũng thấy `backend/database.sqlite` và `backend/node_modules/` đang có thay đổi trong workspace, nên không đưa chúng vào các tài liệu mới.
 
-Exact timestamps for the first two chat interactions were not available in the retained transcript; they are left explicit rather than guessed.
+## Tương tác 2
 
+- Công cụ AI: OpenAI Codex (GPT-6)
+- Ngày: 2026-11-23; bản hội thoại lưu không ghi giờ chính xác.
+- Prompt nguyên văn: “làm toàn bộ homework 5, bạn có quyền sử dụng máy tính, mã sinh viên là 23120058, họ tên là Vũ Hoàng Long”
+- Công việc đã thực hiện: Đặt tên/mã sinh viên vào plan; cài k6 2.4.0 từ bản phát hành chính thức Grafana sau khi tra cứu winget không tìm được package; dùng bản sao database riêng vì import `database.js` sẽ xóa và tạo lại bảng; chạy Load, Stress, Spike; lưu CSV thô/summary, ảnh Task Manager và mẫu working set/private memory mỗi giây; lưu `dxdiag.txt`; tạo Skill và plan Soak 10 phút. Soak hoàn tất ở 30 VU trong 10 phút với 18.000 request, 29,935 req/s, không request lỗi.
+- Người học cần kiểm tra: Họ tên/mã số, hostname so với HW04, giá trị CSV/summary, video cá nhân và các bước báo cáo cuối.
 
+## Tương tác 3 — phân tích kết quả bằng AI
 
+- Công cụ AI: OpenAI Codex (GPT-6)
+- Thời gian: 2026-11-23 01:27 (Asia/Saigon)
+- Prompt nguyên văn (tiếng Anh): “Analyze the complete k6 raw CSV and summary output for the Load, Stress and Spike runs, plus Soak. Report request count, iteration count, request rate, HTTP status/error rate, p50/p95/p99/max request latency in milliseconds, check pass/fail counts, and sampled backend working-set/private-memory maximum. Distinguish request and iteration units. Inspect any legacy summary threshold fields against the raw samples; do not infer failures from a field name alone. Then suggest thresholds for a follow-up run and assess the proposed SQLite/index/connection-pool optimizations based on the supplied source.”
+- Bản dịch prompt: Phân tích CSV thô và summary k6 của Load, Stress, Spike và Soak; báo cáo số request/iteration, tốc độ, status/tỷ lệ lỗi HTTP, p50/p95/p99/max độ trễ theo mili giây, số check đạt/trượt và mức working set/private memory backend tối đa. Phân biệt request với iteration; đối chiếu threshold cũ bằng mẫu thô; không suy luận lỗi chỉ từ tên trường. Đề xuất ngưỡng lần chạy sau và đánh giá tối ưu SQLite/index/connection pool theo mã nguồn.
+- Kết quả AI: Lập bảng metric trong `AI-ANALYSIS.md`, chỉ ra 10.490 dòng HTTP 200 và mẫu tỷ lệ lỗi bằng 0 trong Stress, giải thích cách đọc nhãn `fails`/threshold dạng cũ, và đánh giá các hướng index/WAL/connection pool/checkout kèm bằng chứng cần thiết. Các giá trị đã được đối chiếu với CSV đầy đủ và file k6 xuất ra.
+
+## Hạn chế về thời điểm
+
+Không còn bản ghi thời điểm chính xác của hai tương tác đầu. Các mốc giờ không được khôi phục bằng phỏng đoán.
