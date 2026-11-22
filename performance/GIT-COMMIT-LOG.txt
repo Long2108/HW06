@@ -1,7 +1,8 @@
-# Local commit log for HW05 artifacts
+# Nhật ký commit cục bộ cho artifact HW05
 
-- `257aee9` — Add HW05 performance test plans and skill
-- `6d63177` — Record HW05 performance runs and analysis
+- `257aee9` — Thêm plan kiểm thử hiệu năng HW05 và Skill.
+- `6d63177` — Lưu kết quả chạy HW05 và phần phân tích.
+- `a033e34` — Thêm hướng dẫn thuyết minh và nhật ký commit.
 
-These commits are local only; nothing was pushed to a remote repository.
-- `93aba56` — Add HW05 narration guide and commit log
+Các commit chỉ có ở máy cục bộ; chưa đẩy lên repository từ xa.
+- `fda0f49` — Chuyển tài liệu HW05 sang tiếng Việt.
