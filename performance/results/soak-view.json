@@ -1,0 +1,93 @@
+{
+  "scenario": "Soak",
+  "run_start_local": "2026-11-23T01:18:07+07:00",
+  "run_end_local": "2026-11-23T01:28:08+07:00",
+  "requests": 18000,
+  "http_status_counts": {
+    "200": 18000
+  },
+  "failed_requests_from_raw_samples": 0,
+  "http_req_failed_rate": 0,
+  "request_rate_per_second": 29.93480263348426,
+  "iteration_count": 3600,
+  "thresholds": {
+    "http_req_failed": {
+      "rate<0.05": {
+        "ok": true
+      }
+    },
+    "http_req_duration": {
+      "p(95)<2000": {
+        "ok": true
+      }
+    }
+  },
+  "http_req_duration_ms": {
+    "avg": 1.7237959833333334,
+    "p50": 0.5325,
+    "p95": 6.135,
+    "p99": 13.5878,
+    "max": 83.1257
+  },
+  "endpoint_latency_ms": {
+    "http://127.0.0.1:3000/api/cart": {
+      "requests": 3600,
+      "avg": 0.17892177777777776,
+      "p50": 0.0,
+      "p95": 0.5433,
+      "p99": 1.0113,
+      "max": 2.0985
+    },
+    "http://127.0.0.1:3000/api/checkout": {
+      "requests": 3600,
+      "avg": 5.8985162777777775,
+      "p50": 4.3667,
+      "p95": 12.6881,
+      "p99": 26.808,
+      "max": 83.1257
+    },
+    "http://127.0.0.1:3000/api/login": {
+      "requests": 3600,
+      "avg": 1.4202686388888888,
+      "p50": 0.8595,
+      "p95": 1.273,
+      "p99": 5.2517,
+      "max": 74.6814
+    },
+    "http://127.0.0.1:3000/api/products/1": {
+      "requests": 3600,
+      "avg": 0.5534628611111111,
+      "p50": 0.5237,
+      "p95": 0.8908,
+      "p99": 1.1158,
+      "max": 2.5386
+    },
+    "http://127.0.0.1:3000/api/products?search=Pro": {
+      "requests": 3600,
+      "avg": 0.567810361111111,
+      "p50": 0.5239,
+      "p95": 0.9011,
+      "p99": 1.2272,
+      "max": 4.1275
+    }
+  },
+  "checks_pass": 32400,
+  "checks_fail": 0,
+  "resources": {
+    "cpu_seconds": {
+      "min": 0.34,
+      "max": 19.53,
+      "last": 19.53
+    },
+    "working_set_mb": {
+      "min": 47.91,
+      "max": 69.8,
+      "last": 69.77
+    },
+    "private_mb": {
+      "min": 57.06,
+      "max": 77.25,
+      "last": 77.2
+    }
+  }
+}

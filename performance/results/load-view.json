@@ -1,0 +1,50 @@
+{
+  "scenario": "Load",
+  "run_start_local": "2026-11-23T01:03:11+07:00",
+  "run_end_local": "2026-11-23T01:12:11+07:00",
+  "requests": 2170,
+  "http_status_counts": {
+    "200": 2170
+  },
+  "http_req_failed_rate": 0,
+  "request_rate_per_second": 4.011593016510841,
+  "iteration_count": 434,
+  "thresholds": {
+    "http_req_failed": {
+      "rate<0.01": {
+        "ok": true
+      }
+    },
+    "http_req_duration": {
+      "p(95)<1000": {
+        "ok": true
+      }
+    }
+  },
+  "http_req_duration_ms": {
+    "avg": 1.4078101843317972,
+    "p50": 0.874,
+    "p95": 4.5133,
+    "p99": 5.6907,
+    "max": 33.9578
+  },
+  "checks_pass": 3906,
+  "checks_fail": 0,
+  "resources": {
+    "cpu_seconds": {
+      "min": 0.41,
+      "max": 3.33,
+      "last": 3.33
+    },
+    "working_set_mb": {
+      "min": 48.12,
+      "max": 62.94,
+      "last": 61.71
+    },
+    "private_mb": {
+      "min": 57.3,
+      "max": 70.47,
+      "last": 68.68
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "scenario": "Stress",
+  "run_start_local": "2026-11-23T00:40:32+07:00",
+  "run_end_local": "2026-11-23T00:53:32+07:00",
+  "requests": 10490,
+  "http_status_counts": {
+    "200": 10490
+  },
+  "http_req_failed_rate": 0,
+  "request_rate_per_second": 13.425783625797362,
+  "iteration_count": 2098,
+  "thresholds": {
+    "http_req_duration": {
+      "p(95)<2000": false
+    },
+    "http_req_failed": {
+      "rate<0.05": false
+    }
+  },
+  "http_req_duration_ms": {
+    "avg": 1.2967157483317444,
+    "p50": 0.5425,
+    "p95": 4.0838,
+    "p99": 4.6779,
+    "max": 63.7645
+  },
+  "checks_pass": 18882,
+  "checks_fail": 0,
+  "resources": {
+    "cpu_seconds": {
+      "min": 0.55,
+      "max": 12.47,
+      "last": 12.47
+    },
+    "working_set_mb": {
+      "min": 47.85,
+      "max": 65.77,
+      "last": 64.57
+    },
+    "private_mb": {
+      "min": 56.82,
+      "max": 74.24,
+      "last": 72.2
+    }
+  }
+}

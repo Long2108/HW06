@@ -1,0 +1,278 @@
+{
+  "metrics": {
+    "iteration_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 5008.79261658986,
+        "min": 5005.7236,
+        "med": 5008.537,
+        "max": 5021.1104,
+        "p(90)": 5010.6824,
+        "p(95)": 5011.28959
+      }
+    },
+    "iterations": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 434,
+        "rate": 0.8023699044494638
+      }
+    },
+    "http_req_sending": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.00023221198156682027,
+        "min": 0,
+        "med": 0,
+        "max": 0.5039,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "data_received": {
+      "contains": "data",
+      "values": {
+        "count": 1094008,
+        "rate": 2022.57855858744
+      },
+      "type": "counter"
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 2170
+      },
+      "thresholds": {
+        "rate<0.01": {
+          "ok": true
+        }
+      }
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 5,
+        "value": 1,
+        "min": 1
+      }
+    },
+    "data_sent": {
+      "contains": "data",
+      "values": {
+        "count": 449624,
+        "rate": 831.2552210096445
+      },
+      "type": "counter"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0.8528,
+        "max": 16.0926,
+        "p(90)": 4.039160000000001,
+        "p(95)": 4.6056149999999985,
+        "avg": 1.4178509216589843
+      }
+    },
+    "http_req_tls_handshaking": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1.1550542857142858,
+        "min": 0,
+        "med": 0.5273,
+        "max": 16.0926,
+        "p(90)": 3.54351,
+        "p(95)": 4.105064999999999
+      }
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.0019352073732718893,
+        "min": 0,
+        "med": 0,
+        "max": 2.137,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_receiving": {
+      "contains": "time",
+      "values": {
+        "avg": 0.26256442396313345,
+        "min": 0,
+        "med": 0,
+        "max": 1.0069,
+        "p(90)": 0.7084300000000001,
+        "p(95)": 0.8343899999999995
+      },
+      "type": "trend"
+    },
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 5,
+        "min": 5,
+        "max": 5
+      }
+    },
+    "http_req_duration": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1.4178509216589843,
+        "min": 0,
+        "med": 0.8528,
+        "max": 16.0926,
+        "p(90)": 4.039160000000001,
+        "p(95)": 4.6056149999999985
+      },
+      "thresholds": {
+        "p(95)<1000": {
+          "ok": true
+        }
+      }
+    },
+    "http_reqs": {
+      "values": {
+        "count": 2170,
+        "rate": 4.011849522247319
+      },
+      "type": "counter",
+      "contains": "default"
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "med": 0,
+        "max": 2.137,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0.0019352073732718893,
+        "min": 0
+      }
+    },
+    "checks": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "fails": 0,
+        "rate": 1,
+        "passes": 3906
+      }
+    }
+  },
+  "root_group": {
+    "name": "",
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "name": "login status 200",
+        "path": "::login status 200",
+        "id": "a9f04e9f501317c68a9f824e04811bea",
+        "passes": 434,
+        "fails": 0
+      },
+      {
+        "passes": 434,
+        "fails": 0,
+        "name": "login token present",
+        "path": "::login token present",
+        "id": "66be6647714fdb31906726de9ace9929"
+      },
+      {
+        "path": "::product search status 200",
+        "id": "1da8188504db4f9c62357451ca1f22ec",
+        "passes": 434,
+        "fails": 0,
+        "name": "product search status 200"
+      },
+      {
+        "name": "product search returns array",
+        "path": "::product search returns array",
+        "id": "c6a176f1774dfc289114490d7756ad0e",
+        "passes": 434,
+        "fails": 0
+      },
+      {
+        "name": "product detail status 200",
+        "path": "::product detail status 200",
+        "id": "458a03444ccd9116d4cdaea31e05a617",
+        "passes": 434,
+        "fails": 0
+      },
+      {
+        "name": "product detail exists",
+        "path": "::product detail exists",
+        "id": "cb80c4e9e320cf93e458fae2741abc36",
+        "passes": 434,
+        "fails": 0
+      },
+      {
+        "name": "add to cart status 200",
+        "path": "::add to cart status 200",
+        "id": "225964169925dd0cdb3e965937d8376e",
+        "passes": 434,
+        "fails": 0
+      },
+      {
+        "path": "::checkout status 200",
+        "id": "7018567ed90ebd69651b9a97a1905874",
+        "passes": 434,
+        "fails": 0,
+        "name": "checkout status 200"
+      },
+      {
+        "passes": 434,
+        "fails": 0,
+        "name": "checkout returns order id",
+        "path": "::checkout returns order id",
+        "id": "99ea7ffcbfd219bcf0f82ad44f981f88"
+      }
+    ]
+  },
+  "options": {
+    "summaryTimeUnit": "",
+    "noColor": true,
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ]
+  },
+  "state": {
+    "testRunDurationMs": 540897.6553,
+    "isStdOutTTY": false,
+    "isStdErrTTY": false
+  }
+}

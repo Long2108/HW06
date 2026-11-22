@@ -1,0 +1,278 @@
+{
+  "state": {
+    "testRunDurationMs": 240436.9316,
+    "isStdOutTTY": false,
+    "isStdErrTTY": false
+  },
+  "metrics": {
+    "vus_max": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "value": 30,
+        "min": 30,
+        "max": 30
+      }
+    },
+    "iterations": {
+      "contains": "default",
+      "values": {
+        "count": 831,
+        "rate": 3.4562078066379716
+      },
+      "type": "counter"
+    },
+    "http_req_duration{expected_response:true}": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "p(95)": 4.12078,
+        "avg": 1.2368646209386258,
+        "min": 0,
+        "med": 0.5385,
+        "max": 28.4469,
+        "p(90)": 3.5592
+      }
+    },
+    "http_req_waiting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 1.0253721058965117,
+        "min": 0,
+        "med": 0.5251,
+        "max": 27.5069,
+        "p(90)": 3.5118,
+        "p(95)": 3.56839
+      }
+    },
+    "http_req_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 1.2368646209386258,
+        "min": 0,
+        "med": 0.5385,
+        "max": 28.4469,
+        "p(90)": 3.5592,
+        "p(95)": 4.12078
+      },
+      "thresholds": {
+        "p(95)<2000": {
+          "ok": true
+        }
+      },
+      "type": "trend"
+    },
+    "http_req_connecting": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "avg": 0.0012213718411552346,
+        "min": 0,
+        "med": 0,
+        "max": 1.0045,
+        "p(90)": 0,
+        "p(95)": 0
+      }
+    },
+    "http_req_tls_handshaking": {
+      "values": {
+        "p(95)": 0,
+        "avg": 0,
+        "min": 0,
+        "med": 0,
+        "max": 0,
+        "p(90)": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "data_received": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 2094843,
+        "rate": 8712.650698292307
+      }
+    },
+    "http_req_blocked": {
+      "type": "trend",
+      "contains": "time",
+      "values": {
+        "min": 0,
+        "med": 0,
+        "max": 1.0045,
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0.0017151143200962692
+      }
+    },
+    "http_req_sending": {
+      "contains": "time",
+      "values": {
+        "p(90)": 0,
+        "p(95)": 0,
+        "avg": 0.0008781468110709989,
+        "min": 0,
+        "med": 0,
+        "max": 0.5474
+      },
+      "type": "trend"
+    },
+    "iteration_duration": {
+      "contains": "time",
+      "values": {
+        "avg": 5007.92072599278,
+        "min": 5006.069,
+        "med": 5007.7742,
+        "max": 5043.6911,
+        "p(90)": 5008.8966,
+        "p(95)": 5009.254800000001
+      },
+      "type": "trend"
+    },
+    "http_reqs": {
+      "type": "counter",
+      "contains": "default",
+      "values": {
+        "count": 4155,
+        "rate": 17.281039033189856
+      }
+    },
+    "http_req_receiving": {
+      "values": {
+        "max": 1.5094,
+        "p(90)": 0.6501399999999998,
+        "p(95)": 0.8140899999999996,
+        "avg": 0.21061436823104693,
+        "min": 0,
+        "med": 0
+      },
+      "type": "trend",
+      "contains": "time"
+    },
+    "http_req_failed": {
+      "type": "rate",
+      "contains": "default",
+      "values": {
+        "rate": 0,
+        "passes": 0,
+        "fails": 4155
+      },
+      "thresholds": {
+        "rate<0.05": {
+          "ok": true
+        }
+      }
+    },
+    "checks": {
+      "contains": "default",
+      "values": {
+        "rate": 1,
+        "passes": 7479,
+        "fails": 0
+      },
+      "type": "rate"
+    },
+    "vus": {
+      "type": "gauge",
+      "contains": "default",
+      "values": {
+        "max": 30,
+        "value": 1,
+        "min": 1
+      }
+    },
+    "data_sent": {
+      "type": "counter",
+      "contains": "data",
+      "values": {
+        "count": 860916,
+        "rate": 3580.6312876769384
+      }
+    }
+  },
+  "root_group": {
+    "path": "",
+    "id": "d41d8cd98f00b204e9800998ecf8427e",
+    "groups": [],
+    "checks": [
+      {
+        "name": "login status 200",
+        "path": "::login status 200",
+        "id": "a9f04e9f501317c68a9f824e04811bea",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "name": "login token present",
+        "path": "::login token present",
+        "id": "66be6647714fdb31906726de9ace9929",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "passes": 831,
+        "fails": 0,
+        "name": "product search status 200",
+        "path": "::product search status 200",
+        "id": "1da8188504db4f9c62357451ca1f22ec"
+      },
+      {
+        "name": "product search returns array",
+        "path": "::product search returns array",
+        "id": "c6a176f1774dfc289114490d7756ad0e",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "name": "product detail status 200",
+        "path": "::product detail status 200",
+        "id": "458a03444ccd9116d4cdaea31e05a617",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "name": "product detail exists",
+        "path": "::product detail exists",
+        "id": "cb80c4e9e320cf93e458fae2741abc36",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "name": "add to cart status 200",
+        "path": "::add to cart status 200",
+        "id": "225964169925dd0cdb3e965937d8376e",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "name": "checkout status 200",
+        "path": "::checkout status 200",
+        "id": "7018567ed90ebd69651b9a97a1905874",
+        "passes": 831,
+        "fails": 0
+      },
+      {
+        "name": "checkout returns order id",
+        "path": "::checkout returns order id",
+        "id": "99ea7ffcbfd219bcf0f82ad44f981f88",
+        "passes": 831,
+        "fails": 0
+      }
+    ],
+    "name": ""
+  },
+  "options": {
+    "summaryTrendStats": [
+      "avg",
+      "min",
+      "med",
+      "max",
+      "p(90)",
+      "p(95)"
+    ],
+    "summaryTimeUnit": "",
+    "noColor": true
+  }
+}
