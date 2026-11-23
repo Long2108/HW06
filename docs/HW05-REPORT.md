@@ -106,3 +106,13 @@ flowchart LR
 - [ ] Thêm liên kết GitHub, issue thật nếu có và commit log theo yêu cầu; không tạo bằng chứng giả.
 - [ ] Xuất PDF cuối và tạo ZIP theo đúng tên quy định sau khi có đủ minh chứng.
 - [x] Có tự đánh giá tạm thời dựa trên minh chứng và README tổng kết.
+
+## Phụ lục — Bản nhận xét AI (critique)
+AI đã giúp chuyển yêu cầu HW05 thành các kịch bản k6 có thể chạy lặp lại và một workflow API dùng chung, nhưng thiết kế đầu tiên có mô hình tải còn yếu: CSV chỉ có một tài khoản seed nên mọi virtual user dùng chung danh tính và giỏ hàng có trạng thái thay đổi. Ngưỡng độ trễ ban đầu cũng khá rộng, từ 1 đến 2 giây. Lượt Load cục bộ đo p95 là 4,513 ms, cho thấy các ngưỡng này quá lỏng để phát hiện thay đổi đáng kể. Trước khi có số đo thật, AI chưa thể chọn baseline hữu ích.
+
+Đọc mã và chạy thử phát hiện các hành vi mà chỉ nhìn tên endpoint sẽ không thấy. Đăng nhập sai cộng thêm hai lượt thử và khóa tài khoản trong ba phút. Checkout tin tổng tiền do client gửi và không xóa giỏ trong bộ nhớ. Trong Soak 10 phút, 30 VU duy trì 29,935 request mỗi giây, không có request lỗi và p95 là 6,135 ms, nhưng working set Node tăng từ 47,91 lên 69,80 MB. Mức tăng này phù hợp với giả thuyết mảng giỏ hàng tích lũy mục, dù lượt chạy chưa chứng minh được quan hệ nhân quả. Vì vậy báo cáo xem 30 VU là mức ổn định quan sát trong 10 phút, không phải giới hạn lý thuyết của phần cứng.
+
+Summary Stress còn có bẫy diễn giải: `http_req_failed` ghi `fails: 10490` và cờ threshold cũ là `false`. Có thể đọc vội thành tất cả request thất bại. CSV thô lại cho thấy 10.490 phản hồi HTTP 200, mọi mẫu tỷ lệ lỗi bằng không và p95 4,083 ms; k6 kết thúc thành công. Tôi đã kiểm tra các mẫu trước khi diễn giải summary. Tôi rút ra rằng AI có thể soạn kế hoạch và nhận diện dấu hiệu hữu ích, nhưng tôi phải kiểm chứng đơn vị, cách tổng hợp, trạng thái ứng dụng và ý nghĩa summary bằng mã nguồn cùng dữ liệu thô. Lần tới tôi sẽ chuẩn bị nhiều tài khoản tách biệt và yêu cầu AI nêu rõ giả định.
+
+*Số từ: khoảng 270 từ. Sinh viên cần đọc lại và cá nhân hóa trước khi nộp.*
+
