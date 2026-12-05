@@ -1,0 +1,13 @@
+{
+  "name": "eshop-hw06-api-tests",
+  "version": "1.0.0",
+  "description": "HW06 API Testing Suite for EShop SUT (FR-04, FR-11, FR-16)",
+  "scripts": {
+    "test:api": "newman run postman/eshop-hw06-api-tests.postman_collection.json -e postman/eshop-local.postman_environment.json -r cli,htmlextra,json --reporter-htmlextra-export reports/newman-report.html --reporter-json-export reports/newman-report.json",
+    "test:data-driven": "newman run postman/eshop-data-driven.postman_collection.json -e postman/eshop-local.postman_environment.json -d data/import-products-cases.csv -r cli,htmlextra --reporter-htmlextra-export reports/newman-data-driven-report.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}
