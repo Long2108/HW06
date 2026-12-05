@@ -14,6 +14,7 @@ from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import (
+    Image,
     Paragraph,
     Preformatted,
     SimpleDocTemplate,
@@ -353,6 +354,15 @@ def render_markdown_to_pdf(md_files, pdf_path: Path):
                 story.append(Paragraph(fmt_inline(s[4:]), STYLES["H3VI"]))
             elif s.startswith("> "):
                 story.append(Paragraph(fmt_inline(s[2:]), STYLES["QuoteVI"]))
+            elif s.startswith("!["):
+                m_img = re.match(r"^!\[(.*?)\]\((.+?)\)$", s)
+                if m_img:
+                    img_path = (md_file.parent / m_img.group(2)).resolve()
+                    if img_path.exists():
+                        story.append(Image(str(img_path), width=170 * mm, height=105 * mm, kind="proportional"))
+                        story.append(Spacer(1, 4))
+                else:
+                    story.append(Paragraph(fmt_inline(s), STYLES["BodyVI"]))
             elif s.startswith("- ") or s.startswith("* "):
                 story.append(Paragraph("• " + fmt_inline(s[2:]), STYLES["BodyVI"]))
             else:

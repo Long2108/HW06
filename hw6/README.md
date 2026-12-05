@@ -52,6 +52,6 @@
 
 1. **Tự vẽ sơ đồ kiến trúc Agent Skill (`diagram.png`):** Mở Excalidraw/Draw.io vẽ theo `hw6/agent-skill/eshop-api-test-generator/DIAGRAM-GUIDE.md` và lưu vào `hw6/agent-skill/eshop-api-test-generator/diagram.png`.
 2. **Ảnh chụp Postman Console `X-Student-Id: 23120058`:** Import `eshop-hw06-api-tests.postman_collection.json` + `eshop-local.postman_environment.json` vào Postman Desktop, chạy 1 request và chụp ảnh Console thấy `[HW06 Pre-request] X-Student-Id=23120058`.
-3. **GitHub Issues + Ảnh chụp:** Tạo các issue trong `hw6/reports/BUG-REPORT.md` lên GitHub Issues của repo và chụp ảnh trang Issues.
-4. **Push 2 Sample Commits lên GitHub Actions + Ảnh chụp:** Thực hiện theo `hw6/reports/CICD-REPORT.md` để kích hoạt 1 run Passing (`c116ab8`) và 1 run Failing (`5a1c2f2`), dán link và chụp ảnh 2 run.
-5. **Nén bài nộp:** Đóng gói thành `23120058_HW06_AI_API_<Grade>.zip` (ví dụ `23120058_HW06_AI_API_092.zip`).
+3. **Đóng gói file nộp:** Sau khi thêm 2 tệp trên, nén toàn bộ tài liệu thành `23120058_HW06_AI_API_<Grade>.zip` (ví dụ `23120058_HW06_AI_API_092.zip`).
+
+*(Ghi chú: 8 GitHub Issues và ảnh chụp 2 GitHub Actions runs đã được tạo và lưu sẵn tại `hw6/reports/screenshots/`.)*

@@ -28,7 +28,9 @@ Pipeline được cấu hình bằng **GitHub Actions** tại `.github/workflows
   - `assertions`: **13 executed, 0 failed (100% PASS)**
   - `Exit Code`: **0**
 - **Link GitHub Actions Run:** https://github.com/Long2108/HW06/actions/runs/47545304264 (Conclusion: `success` ✅)
-- **Ảnh chụp minh chứng:** *(Đặt tại `hw6/reports/screenshots/ci-run-pass.png`)*
+- **Ảnh chụp minh chứng:** `hw6/reports/screenshots/ci-run-pass.png`
+
+![GitHub Actions Run #1 Passing](screenshots/ci-run-pass.png)
 
 ### Sample Commit 2 — Có đúng 1 test case THẤT BẠI (1 Failing Test Case)
 - **Commit Hash:** `5a1c2f2` (`ci(hw6): enable SEC-06 role escalation gate (1 test case failing)`)
@@ -39,7 +41,9 @@ Pipeline được cấu hình bằng **GitHub Actions** tại `.github/workflows
   - Chi tiết lỗi: `AssertionError: [SEC-06] Must reject role=admin with 400 or 403 — expected 200 to be one of [ 400, 403 ]`
   - `Exit Code`: **1 (CI Pipeline Failed như kỳ vọng)**
 - **Link GitHub Actions Run:** https://github.com/Long2108/HW06/actions/runs/47545418791 (Conclusion: `failure` ❌)
-- **Ảnh chụp minh chứng:** *(Đặt tại `hw6/reports/screenshots/ci-run-fail.png`)*
+- **Ảnh chụp minh chứng:** `hw6/reports/screenshots/ci-run-fail.png`
+
+![GitHub Actions Run #2 Failing](screenshots/ci-run-fail.png)
 
 ---
 

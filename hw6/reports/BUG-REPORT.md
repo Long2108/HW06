@@ -61,16 +61,17 @@
 
 ---
 
-## 3. Hướng dẫn tạo GitHub Issues & Đính kèm Ảnh chụp (Action của sinh viên)
+## 3. Danh sách GitHub Issues Đã Tạo & Ảnh Chụp Minh Chứng
 
-Theo mục 6.5 & mục 14 của đề bài, sinh viên cần mở trang **GitHub Issues** của repository công khai (`https://github.com/Long2108/HW06/issues`), tạo các issue tương ứng với các nhóm lỗi nghiêm trọng trên (tối thiểu 6–12 issues rõ ràng cho BUG-01..BUG-12), chụp ảnh màn hình từng issue (hoặc trang Issues + chi tiết issue) và lưu vào `hw6/reports/screenshots/issue-*.png` trước khi nén file nộp.
+Tất cả 8 GitHub Issues cho 12 lỗi (`BUG-01` → `BUG-12`) đã được tạo trên `https://github.com/Long2108/HW06/issues` (ảnh chụp lưu tại `hw6/reports/screenshots/github-issues.png`):
 
-### Danh sách Issue gợi ý để tạo nhanh trên GitHub:
-1. `[BUG-01][Critical][FR-04/SEC-06] PUT /api/users/me allows privilege escalation via role field`
-2. `[BUG-02][High][FR-04/SEC-01] GET /api/users/me exposes plaintext password and reset_token`
-3. `[BUG-03/04][Medium][FR-04] PUT /api/users/me lacks phone/name validation and nulls omitted fields`
-4. `[BUG-05][Medium][FR-04] PUT /api/users/me crashes with 500 TypeError on empty body without Content-Type`
-5. `[BUG-06/07][Critical][FR-11/SEC-02] GET /api/orders/:id lacks authentication and user ownership check (IDOR)`
-6. `[BUG-09][Critical][FR-16/SEC-03] POST /api/admin/import-products allows non-admin users`
-7. `[BUG-10][High][FR-16] POST /api/admin/import-products lacks atomic transaction rollback`
-8. `[BUG-11/12][High][FR-16] Import products lacks price/category/type validation and crashes 500 on null/empty body`
+1. **Issue #1** (`https://github.com/Long2108/HW06/issues/1`): `[BUG-01][Critical][FR-04/SEC-06] PUT /api/users/me allows privilege escalation via role field`
+2. **Issue #2** (`https://github.com/Long2108/HW06/issues/2`): `[BUG-02][High][FR-04/SEC-01] GET /api/users/me exposes plaintext password and reset_token`
+3. **Issue #3** (`https://github.com/Long2108/HW06/issues/3`): `[BUG-03/04][Medium][FR-04] PUT /api/users/me lacks phone/name validation and nulls omitted fields`
+4. **Issue #4** (`https://github.com/Long2108/HW06/issues/4`): `[BUG-05][Medium][FR-04] PUT /api/users/me crashes 500 on empty body without Content-Type`
+5. **Issue #5** (`https://github.com/Long2108/HW06/issues/5`): `[BUG-06/07][Critical][FR-11/SEC-02] GET /api/orders/:id lacks authentication and ownership check (IDOR)`
+6. **Issue #6** (`https://github.com/Long2108/HW06/issues/6`): `[BUG-09][Critical][FR-16/SEC-03] POST /api/admin/import-products allows non-admin users`
+7. **Issue #7** (`https://github.com/Long2108/HW06/issues/7`): `[BUG-10][High][FR-16] POST /api/admin/import-products lacks atomic transaction rollback`
+8. **Issue #8** (`https://github.com/Long2108/HW06/issues/8`): `[BUG-11/12][High][FR-16] Import products lacks price/category/type validation and crashes 500 on null/empty body`
+
+![GitHub Issues List](screenshots/github-issues.png)
