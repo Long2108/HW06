@@ -1,4 +1,26 @@
-﻿commit 40fc433b985bc1860c53280540ca3854e0112dd7
+﻿commit 47da223f00639fea0922db12eea07f74599a032f
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-06 00:10:02 +0700
+
+    docs(hw6): update Long2108/HW06 links and GitHub Actions run URLs
+
+ hw6/README.md                         |   2 +-
+ hw6/pdf/23120058_HW06_Main_Report.pdf | Bin 105688 -> 105733 bytes
+ hw6/reports/BUG-REPORT.md             |   2 +-
+ hw6/reports/CICD-REPORT.md            |   6 +++---
+ hw6/reports/HW06-REPORT.md            |   2 +-
+ 5 files changed, 6 insertions(+), 6 deletions(-)
+
+commit a0c89780556594a67432b7174bc902a82b0e2081
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:58:33 +0700
+
+    docs(hw6): export step-by-step Git commit log (UTF-8)
+
+ hw6/reports/GIT-COMMIT-LOG.txt | 129 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 129 insertions(+)
+
+commit 40fc433b985bc1860c53280540ca3854e0112dd7
 Author: Long2108 <vulong218205@gmail.com>
 Date:   2026-12-05 22:58:26 +0700
 
