@@ -56,3 +56,68 @@
 | TC-A2-36 | Schema/Headers | `GET /api/orders/my-orders` | Kiểm tra header `Content-Type: application/json` và thời gian phản hồi | Token User 1 | `Content-Type` chứa `application/json`, `responseTime < 1000ms` |
 | TC-A2-37 | Robustness | `GET /api/orders/` | Gọi thiếu `:id` | `GET /api/orders/` | `404 Not Found` |
 | TC-A2-38 | Robustness | `GET /api/orders/:id` | Prefix header không phải `Bearer` (`Basic abc`) | `Authorization: Basic abc` | `401 Unauthorized` |
+
+---
+
+## Phần 2. Rà soát của con người — Human Audit (38 test case)
+
+| ID | Đánh giá | Lý do rà soát | Hiệu chỉnh sau Audit |
+|---|---|---|---|
+| TC-A2-01 | **VALID** | Đúng spec §4.4 và FR-11. | Giữ nguyên (cần tạo đơn mẫu trong Setup trước). |
+| TC-A2-02 | **VALID** | Hợp lệ cho user mới chưa đặt đơn. | Giữ nguyên. |
+| TC-A2-03 | **VALID** | Đúng spec §4.5 và FR-11. | Giữ nguyên. |
+| TC-A2-04 | **INCOMPLETE** | AI giả định đơn `id = 1` luôn tồn tại sẵn, nhưng `database.js` khởi tạo bảng `orders` hoàn toàn rỗng! | Bổ sung điều kiện tiên quyết: Setup phải tạo đơn đầu tiên (`id = 1`) thuộc User 1 trước khi test. |
+| TC-A2-05 | **INCOMPLETE** | Oracle mơ hồ (`400` hoặc `404`), chưa cố định thứ tự kiểm tra auth trước validate `:id`. | Chuẩn hóa: có JWT hợp lệ + `:id = 0` phải trả `400 Bad Request` (ID không hợp lệ) hoặc `404`, không `500`. |
+| TC-A2-06 | **VALID** | Số âm không phải ID hợp lệ -> kỳ vọng `400 Bad Request`. | Giữ nguyên. |
+| TC-A2-07 | **VALID** | Đúng hành vi không tìm thấy đơn hàng (`404 Not Found`). | Giữ nguyên. |
+| TC-A2-08 | **VALID** | Chuỗi chữ không phải integer ID -> kỳ vọng `400 Bad Request`. | Giữ nguyên. |
+| TC-A2-09 | **VALID** | Số thực không phải integer ID -> kỳ vọng `400 Bad Request`. | Giữ nguyên. |
+| TC-A2-10 | **INCOMPLETE** | Chưa nêu rõ xử lý tràn số nguyên SQLite 64-bit và thiếu kiểm tra schema lỗi. | Bổ sung: kỳ vọng `400`/`404` kèm JSON `error`, không `500`. |
+| TC-A2-11 | **INVALID** | Đặc tả `api_specification.md` §4.4 và `README.md` FR-11 **không** định nghĩa phân trang (`page`, `limit`). AI tự bịa yêu cầu trả tối đa 5 đơn. | Sửa kỳ vọng: query param không dùng phải bị bỏ qua an toàn (`200 OK` trả toàn bộ đơn của user), không kiểm tra giới hạn 5 đơn. |
+| TC-A2-12 | **VALID** | Ký tự đặc biệt URL-encoded -> kỳ vọng `400 Bad Request`. | Giữ nguyên. |
+| TC-A2-13 | **VALID** | Kiểm tra thứ tự giảm dần (mới nhất trước) rất cần thiết cho lịch sử đơn. | Giữ nguyên. |
+| TC-A2-14 | **VALID** | Đúng vòng đời FR-10 (`pending`). | Giữ nguyên. |
+| TC-A2-15 | **VALID** | Đúng vòng đời FR-10 (`confirmed`). | Giữ nguyên. |
+| TC-A2-16 | **VALID** | Đúng vòng đời FR-10 (`shipping`). | Giữ nguyên. |
+| TC-A2-17 | **VALID** | Đúng vòng đời FR-10 (`delivered`). | Giữ nguyên. |
+| TC-A2-18 | **VALID** | Đúng vòng đời FR-10 (`canceled` vẫn xem được trong lịch sử). | Giữ nguyên. |
+| TC-A2-19 | **VALID** | Cô lập dữ liệu giữa các user là yêu cầu cốt lõi của FR-11. | Giữ nguyên. |
+| TC-A2-20 | **VALID** | Kiểm tra nhất quán dữ liệu giữa list API và detail API. | Giữ nguyên. |
+| TC-A2-21 | **INVALID** | Mâu thuẫn trực tiếp với `TC-A2-18` và đặc tả FR-10/FR-11: hủy đơn chỉ đổi `status = 'canceled'`, không xóa khỏi lịch sử đơn hàng. | Loại bỏ kỳ vọng *"biến mất khỏi danh sách"*; giữ kiểm tra hiển thị với `status = "canceled"` ở `TC-A2-18`. |
+| TC-A2-22 | **INCOMPLETE** | Chưa kiểm tra rõ rằng `/api/orders/my-orders` khi gọi bằng Admin chỉ trả về đơn của chính Admin (`user_id = 1`), không trộn đơn của User 2/User 3. | Bổ sung assert mọi item (nếu có) đều có `user_id === adminId`. |
+| TC-A2-23 | **VALID** | Đúng SEC-02 (`my-orders` thiếu token -> `401`). | Giữ nguyên. |
+| TC-A2-24 | **VALID** | Đúng SEC-02 (`api_specification.md` §4 yêu cầu `Authorization: Bearer <token>` cho toàn bộ nhóm §4.1–4.6). | Giữ nguyên. |
+| TC-A2-25 | **VALID** | Đúng SEC-02 (`403` cho JWT giả/hỏng). | Giữ nguyên. |
+| TC-A2-26 | **VALID** | Đúng SEC-02 (`403` cho JWT giả/hỏng trên `:id`). | Giữ nguyên. |
+| TC-A2-27 | **INCOMPLETE** | Chưa nêu rõ bước tạo đơn của User 1 trước và chưa khẳng định dứt khoát status mong muốn (`403 Forbidden`) kèm assert không lộ `shipping_address`/`total_amount`. | Chuẩn hóa precondition tạo đơn cho User 1, User 2 gọi `GET /api/orders/:id` kỳ vọng `403 Forbidden` (không lộ dữ liệu đơn). |
+| TC-A2-28 | **VALID** | Kiểm tra parameter pollution `?user_id=1` rất tốt. | Giữ nguyên. |
+| TC-A2-29 | **VALID** | Đúng SEC-05 (SQLi `1 OR 1=1`). | Giữ nguyên. |
+| TC-A2-30 | **VALID** | Đúng SEC-05 (SQLi `UNION SELECT`). | Giữ nguyên. |
+| TC-A2-31 | **VALID** | Đúng SEC-04 (trả JSON an toàn không render HTML). | Giữ nguyên. |
+| TC-A2-32 | **INCOMPLETE** | Kiểm tra schema chưa ràng buộc `total_amount >= 0`, `status` enum và định dạng `created_at`. | Bổ sung JSON Schema đầy đủ bằng `tv4` trong Postman test script. |
+| TC-A2-33 | **INVALID** | AI tự bịa trường `items` theo kinh nghiệm chung, nhưng cả `api_specification.md` (§4.3–4.5) lẫn `database.js` (`orders` table) đều không có bảng/trường `items` trên đơn hàng. | Sửa: kiểm tra đúng schema đơn hàng theo EShop (`id, user_id, total_amount, status, shipping_address, created_at`). |
+| TC-A2-34 | **VALID** | Đúng tập enum 5 trạng thái FR-10. | Giữ nguyên. |
+| TC-A2-35 | **VALID** | Kiểm tra error schema `404`. | Giữ nguyên. |
+| TC-A2-36 | **VALID** | Kiểm tra Content-Type và SLA phản hồi cơ bản. | Giữ nguyên. |
+| TC-A2-37 | **VALID** | Thiếu param `:id` -> `404`. | Giữ nguyên. |
+| TC-A2-38 | **VALID** | Sai auth scheme `Basic` -> `401`. | Giữ nguyên. |
+
+**Tổng kết Audit API 2 (38 cases AI sinh):**
+- **VALID:** 29 (76.3%)
+- **INCOMPLETE:** 6 (15.8%)
+- **INVALID:** 3 (7.9% — `TC-A2-11`, `TC-A2-21`, `TC-A2-33`)
+
+---
+
+## Phần 3. Mở rộng test case của sinh viên (+6 test case AI bỏ sót)
+
+| ID | Nhóm | Endpoint | Mô tả kịch bản mở rộng | Dữ liệu / Cách thực hiện | Kết quả kỳ vọng | Lý do AI bỏ sót |
+|---|---|---|---|---|---|---|
+| **TC-A2-EXT-01** | Security / SEC-02 + IDOR Scraping | `GET /api/orders/1`, `/2`, `/3` | **Quét tuần tự toàn bộ đơn hàng không cần đăng nhập:** Kẻ tấn công không có JWT gọi lặp `:id = 1..N` để thu thập `shipping_address`, `user_id`, `total_amount`. | Gọi không có `Authorization` cho nhiều ID liên tiếp thuộc các user khác nhau. | Tất cả đều phải trả `401 Unauthorized`, không lộ bất kỳ thông tin đơn hàng nào. | AI chỉ kiểm tra 1 request thiếu token đơn lẻ (`TC-A2-24`), chưa đánh giá rủi ro scraping hàng loạt theo ID tự tăng (`AUTOINCREMENT`). |
+| **TC-A2-EXT-02** | Security / IDOR Cross-State | `GET /api/orders/:id` | **IDOR trên đơn hàng ở trạng thái kết thúc (`delivered` / `canceled`):** User 2 đọc đơn đã giao hoặc đã hủy của User 1. | User 2 dùng JWT hợp lệ gọi `GET /api/orders/<user1DeliveredOrderId>`. | `403 Forbidden` (kiểm soát truy cập không được nới lỏng ở trạng thái kết thúc). | AI chỉ thử IDOR trên 1 đơn `pending`, bỏ sót trường hợp logic phân quyền rẽ nhánh theo trạng thái. |
+| **TC-A2-EXT-03** | Security / Header & Query Spoofing | `GET /api/orders/:id` | Giả mạo `user_id` qua query (`?user_id=<user1Id>`) và header (`X-User-Id: <user1Id>`) khi User 2 đọc đơn của User 1. | Token User 2 + `?user_id=2` + `X-User-Id: 2` gọi vào đơn của User 1. | `403 Forbidden` (server chỉ được tin `req.user.id` từ JWT). | AI chỉ thử `?user_id=` trên `/my-orders`, bỏ qua endpoint chi tiết `/api/orders/:id`. |
+| **TC-A2-EXT-04** | State Integrity (FR-10 → FR-11) | `PUT /api/admin/orders/:id/status` → `GET /api/orders/:id` | **Kiểm tra tính toàn vẹn lịch sử sau chuyển đổi trạng thái trái phép:** Admin (hoặc attacker) thử chuyển đơn `canceled` → `delivered`, sau đó user gọi `GET /api/orders/:id` kiểm tra trạng thái. | Đơn đang `canceled` → gọi `PUT .../status {"status":"delivered"}` → gọi `GET /api/orders/:id`. | Chuyển đổi bị từ chối `400`; `GET /api/orders/:id` vẫn phải trả `status === "canceled"` (thực tế phát hiện bug chuyển được `canceled -> delivered`!). | AI test FR-11 tách rời khỏi các chuyển đổi lỗi của FR-10 nên không phát hiện lịch sử hiển thị cho user bị bóp méo từ `canceled` thành `delivered`. |
+| **TC-A2-EXT-05** | Security / Routing Confusion | `GET /api/orders/1%2F..%2Fmy-orders` | Path traversal / URL-encoded slash trong tham số `:id`. | `:id = 1%2F..%2Fmy-orders` với token User 1. | `400` hoặc `404` chuẩn JSON, không match nhầm route khác và không `500`. | AI chỉ thử ký tự đặc biệt `!@#` và SQLi, bỏ qua vector URL-encoded path traversal. |
+| **TC-A2-EXT-06** | Edge Case / Token User Không Tồn Tại | `GET /api/orders/my-orders` | User đã bị Admin xóa gọi `GET /api/orders/my-orders` với JWT cũ còn hiệu lực chữ ký. | Tạo user tạm + tạo đơn → Admin xóa user → user gọi `my-orders`. | `401`/`404` (hoặc `[]` nếu chỉ lọc theo `user_id`), không bao giờ trả `null` hay đơn của user khác. | AI không kiểm thử trạng thái bất đồng bộ giữa JWT stateless và bảng `users`/`orders` sau khi user bị xóa. |
+
+> **Tổng số test case API 2 (FR-11) sau Audit & Extend:** 38 (AI sinh, giữ/sửa 37; loại bỏ `TC-A2-21` trùng/sai spec) + 6 (Mở rộng) = **43 test cases** (43 request/kiểm thử thực thi tự động trên Newman).
