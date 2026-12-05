@@ -1,0 +1,34 @@
+[
+  {
+    "caseId": "DD-PROF-01",
+    "name": "Nguyen Van A",
+    "shipping_address": "123 Le Loi, Q1, TP.HCM",
+    "phone": "0912345678",
+    "expectedStatus": 200,
+    "note": "Valid 10-digit phone starting with 0"
+  },
+  {
+    "caseId": "DD-PROF-02",
+    "name": "Tran Thi B",
+    "shipping_address": "45 Nguyen Hue, Q1, TP.HCM",
+    "phone": "01234567890",
+    "expectedStatus": 200,
+    "note": "Valid 11-digit phone starting with 0"
+  },
+  {
+    "caseId": "DD-PROF-03",
+    "name": "Le Van C",
+    "shipping_address": "10 Hai Ba Trung",
+    "phone": "091234567",
+    "expectedStatus": 400,
+    "note": "Invalid 9-digit phone (below boundary)"
+  },
+  {
+    "caseId": "DD-PROF-04",
+    "name": "Pham Thi D",
+    "shipping_address": "20 Vo Van Tan",
+    "phone": "1912345678",
+    "expectedStatus": 400,
+    "note": "Invalid phone not starting with 0"
+  }
+]

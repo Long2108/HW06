@@ -1,0 +1,130 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-0001-4444-8888-231200580001",
+    "name": "EShop HW06 Data-Driven Suite (CSV)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "studentId",
+      "value": "23120058"
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const sid = pm.environment.get(\"studentId\") || \"23120058\";",
+          "pm.request.headers.upsert({ key: \"X-Student-Id\", value: sid });"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "DD-00 Admin Login (once per iteration if needed)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"{{adminEmail}}\", \"password\": \"{{adminPassword}}\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Admin login 200\", () => pm.response.to.have.status(200));",
+              "pm.collectionVariables.set(\"adminToken\", pm.response.json().token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "DD-01 Import Product Row from CSV",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/admin/import-products",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "import-products"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{{ddPayload}}"
+        }
+      },
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const rawPrice = pm.iterationData.get(\"price\");",
+              "const parsedPrice = rawPrice === \"\" ? null : Number(rawPrice);",
+              "const parsedCat = Number(pm.iterationData.get(\"category_id\"));",
+              "const payload = { products: [{ name: pm.iterationData.get(\"name\"), price: parsedPrice, description: pm.iterationData.get(\"description\"), imageUrl: pm.iterationData.get(\"imageUrl\"), category_id: parsedCat }] };",
+              "pm.variables.set(\"ddPayload\", JSON.stringify(payload));"
+            ]
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const cid = pm.iterationData.get(\"caseId\");",
+              "const expected = Number(pm.iterationData.get(\"expectedStatus\"));",
+              "pm.test(`[${cid}] Expected HTTP ${expected}`, () => pm.response.to.have.status(expected));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

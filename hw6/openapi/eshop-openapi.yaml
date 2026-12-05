@@ -1,0 +1,246 @@
+openapi: 3.0.3
+info:
+  title: EShop SUT API Specification (HW06 Audited Subset)
+  version: "2.0.0-hw06"
+  description: |
+    OpenAPI 3.0.3 specification converted from `api_specification.md` & `README.md` (SRS)
+    for HW06 API Testing (Pool A: FR-04, Pool B: FR-11, Pool C: FR-16) plus required auth/setup endpoints.
+    Human Audit Notes:
+    - SEC-01: `/api/users/me` MUST NOT return `password` or `reset_token`.
+    - SEC-06: `PUT /api/users/me` MUST reject/ignore `role` and `email` changes.
+    - FR-11: `GET /api/orders/:id` MUST require Bearer JWT and enforce `order.user_id === req.user.id`.
+    - FR-16: `POST /api/admin/import-products` MUST require `role === 'admin'` (SEC-03) and atomic all-or-nothing rollback.
+servers:
+  - url: http://localhost:3000
+    description: Local EShop Backend SUT
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+    UserProfile:
+      type: object
+      required: [id, name, email, role]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          enum: [user, admin]
+        shipping_address:
+          type: string
+          nullable: true
+        phone:
+          type: string
+          nullable: true
+          pattern: "^0\\d{9,10}$"
+    UpdateProfileRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 1
+        shipping_address:
+          type: string
+        phone:
+          type: string
+          pattern: "^0\\d{9,10}$"
+    Order:
+      type: object
+      required: [id, user_id, total_amount, status, shipping_address, created_at]
+      properties:
+        id:
+          type: integer
+        user_id:
+          type: integer
+        total_amount:
+          type: number
+          minimum: 0
+        status:
+          type: string
+          enum: [pending, confirmed, shipping, delivered, canceled]
+        shipping_address:
+          type: string
+        created_at:
+          type: string
+    ImportProductItem:
+      type: object
+      required: [name, price, category_id]
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+        price:
+          type: number
+          exclusiveMinimum: 0
+        description:
+          type: string
+        imageUrl:
+          type: string
+        category_id:
+          type: integer
+          minimum: 1
+    ImportProductsRequest:
+      type: object
+      required: [products]
+      properties:
+        products:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/ImportProductItem"
+    ImportProductsResponse:
+      type: object
+      required: [message, inserted, errors]
+      properties:
+        message:
+          type: string
+        inserted:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: string
+paths:
+  /api/login:
+    post:
+      summary: Login (FR-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password]
+              properties:
+                email:
+                  type: string
+                password:
+                  type: string
+      responses:
+        "200":
+          description: JWT token and user info
+        "401":
+          description: Invalid credentials
+  /api/users/me:
+    get:
+      summary: Get current user profile (FR-04)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: User profile without sensitive fields (SEC-01)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Missing token
+        "403":
+          description: Invalid token
+    put:
+      summary: Update current user profile (FR-04)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateProfileRequest"
+      responses:
+        "200":
+          description: Profile updated
+        "400":
+          description: Validation error (e.g. invalid phone, empty name, forbidden field)
+        "401":
+          description: Missing token
+        "403":
+          description: Invalid token or role escalation attempt (SEC-06)
+  /api/orders/my-orders:
+    get:
+      summary: Get logged-in user's order history (FR-11)
+      security:
+        - bearerAuth: []
+      responses:
+        "200":
+          description: List of orders owned by authenticated user
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+        "401":
+          description: Missing token
+        "403":
+          description: Invalid token
+  /api/orders/{id}:
+    get:
+      summary: Get order detail by ID (FR-11)
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+            minimum: 1
+      responses:
+        "200":
+          description: Order detail owned by authenticated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+        "400":
+          description: Invalid order ID format
+        "401":
+          description: Missing token (SEC-02)
+        "403":
+          description: Accessing another user's order (IDOR / FR-11)
+        "404":
+          description: Order not found
+  /api/admin/import-products:
+    post:
+      summary: Bulk import products from parsed CSV JSON array (FR-16, Admin only)
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ImportProductsRequest"
+      responses:
+        "200":
+          description: All products imported atomically
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportProductsResponse"
+        "400":
+          description: Validation error; all inserts rolled back (all-or-nothing)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Missing token
+        "403":
+          description: Non-admin user forbidden (FR-12, SEC-03)

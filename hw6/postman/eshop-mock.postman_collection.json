@@ -1,0 +1,142 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-0002-4444-8888-231200580002",
+    "name": "EShop HW06 Mock Server Collection",
+    "description": "Saved request/response examples for Postman Mock Server simulation of spec-compliant FR-04, FR-11, and FR-16.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Mock GET /api/users/me (Spec-Compliant SEC-01)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120058",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{mockUrl}}/api/users/me",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "me"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "200 OK Spec Profile",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "type": "text"
+            }
+          ],
+          "body": "{\n  \"id\": 2,\n  \"name\": \"Test User\",\n  \"email\": \"test@eshop.com\",\n  \"role\": \"user\",\n  \"shipping_address\": \"123 Le Loi\",\n  \"phone\": \"0912345678\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Mock GET /api/orders/1 (IDOR 403 Example)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{user2Token}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120058",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{mockUrl}}/api/orders/1",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "api",
+            "orders",
+            "1"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "403 Forbidden IDOR",
+          "status": "Forbidden",
+          "code": 403,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "type": "text"
+            }
+          ],
+          "body": "{\n  \"error\": \"Forbidden: You can only view your own orders\"\n}"
+        }
+      ]
+    },
+    {
+      "name": "Mock POST /api/admin/import-products (Atomic Rollback 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{adminToken}}",
+            "type": "text"
+          },
+          {
+            "key": "X-Student-Id",
+            "value": "23120058",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{mockUrl}}/api/admin/import-products",
+          "host": [
+            "{{mockUrl}}"
+          ],
+          "path": [
+            "api",
+            "admin",
+            "import-products"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "400 Atomic Rollback",
+          "status": "Bad Request",
+          "code": 400,
+          "header": [
+            {
+              "key": "Content-Type",
+              "value": "application/json",
+              "type": "text"
+            }
+          ],
+          "body": "{\n  \"message\": \"Import th\\u1ea5t b\\u1ea1i \\u2014 \\u0111\\u00e3 rollback to\\u00e0n b\\u1ed9 2 d\\u00f2ng\",\n  \"inserted\": 0,\n  \"errors\": [\n    \"H\\u00e0ng 3: Gi\\u00e1 ph\\u1ea3i l\\u00e0 s\\u1ed1 d\\u01b0\\u01a1ng (> 0)\"\n  ]\n}"
+        }
+      ]
+    }
+  ]
+}

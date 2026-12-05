@@ -1,0 +1,7 @@
+caseId,name,price,description,imageUrl,category_id,expectedStatus,expectedInserted,note
+DD-IMP-01,Ban phim co CSV 01,1250000,Mo ta hop le 1,https://placehold.co/300,3,200,1,Valid product row
+DD-IMP-02,Man hinh 27 inch,5400000,"Co dau phay, trong mo ta",https://placehold.co/300,2,200,1,RFC4180 comma description
+DD-IMP-03,,100000,Thieu ten san pham,https://placehold.co/300,1,400,0,Empty product name should fail
+DD-IMP-04,San pham gia bang 0,0,Gia khong duong,https://placehold.co/300,1,400,0,Price 0 violates FR-15/FR-16
+DD-IMP-05,San pham gia am,-50000,Gia am,https://placehold.co/300,1,400,0,Negative price violates FR-15/FR-16
+DD-IMP-06,San pham danh muc khong ton tai,200000,Danh muc sai,https://placehold.co/300,9999,400,0,Non-existent category_id
