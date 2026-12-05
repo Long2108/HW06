@@ -58,3 +58,75 @@ Quá trình sinh test case không dùng một prompt chung duy nhất mà chia t
 | TC-A1-38 | Schema/Negative | `PUT /api/users/me` | Kiểm tra cấu trúc lỗi khi gửi sai định dạng | Payload sai | JSON chứa trường `error` kiểu string |
 | TC-A1-39 | Robustness | `PUT /api/users/me` | Body JSON rỗng `{}` | `{}` | `400 Bad Request` |
 | TC-A1-40 | Robustness | `PUT /api/users/me` | Sai `Content-Type` (`text/plain`) hoặc JSON lỗi cú pháp | Raw malformed JSON `{name:` | `400 Bad Request` |
+
+---
+
+## Phần 2. Rà soát của con người — Human Audit (40 test case)
+
+Mỗi test case do AI sinh được đối chiếu trực tiếp với đặc tả chuẩn (`README.md` FR-04, SEC-01..SEC-06 và `api_specification.md` §2.1–2.2) để phân loại:
+- **VALID:** Đúng đặc tả, đầu vào/kỳ vọng rõ ràng, có thể thực thi ngay.
+- **INVALID:** Sai đặc tả hoặc giả định sai nghiệp vụ/oracle.
+- **INCOMPLETE:** Ý tưởng đúng nhưng thiếu điều kiện biên, thiếu bước kiểm chứng (ví dụ thiếu `GET` đối chiếu sau `PUT`), oracle mơ hồ hoặc gộp nhiều kịch bản.
+
+| ID | Đánh giá | Lý do rà soát | Hiệu chỉnh sau Audit |
+|---|---|---|---|
+| TC-A1-01 | **VALID** | Đúng spec §2.1 và FR-04. | Giữ nguyên; bổ sung assert không lộ `password`. |
+| TC-A1-02 | **VALID** | Đúng spec §2.2 và format SĐT FR-04. | Giữ nguyên. |
+| TC-A1-03 | **VALID** | Đúng biên dưới 10 chữ số bắt đầu bằng `0`. | Giữ nguyên. |
+| TC-A1-04 | **VALID** | Đúng biên trên 11 chữ số bắt đầu bằng `0`. | Giữ nguyên. |
+| TC-A1-05 | **VALID** | 9 chữ số vi phạm quy tắc 10–11 số FR-04. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-06 | **VALID** | 12 chữ số vi phạm quy tắc 10–11 số FR-04. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-07 | **VALID** | Không bắt đầu bằng `0` vi phạm FR-04. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-08 | **VALID** | Chứa ký tự không phải số vi phạm FR-04. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-09 | **INVALID** | AI tự suy đoán `+84` hợp lệ, nhưng đặc tả FR-04 quy định chặt: *"bắt đầu bằng số `0`, từ 10–11 chữ số"*. | Sửa kỳ vọng từ `200 OK` thành **`400 Bad Request`** (bị từ chối vì không bắt đầu bằng `0`). |
+| TC-A1-10 | **VALID** | SĐT rỗng không hợp lệ nếu có gửi trường `phone` để cập nhật. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-11 | **VALID** | Họ tên rỗng không hợp lệ. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-12 | **VALID** | Họ tên toàn khoảng trắng không hợp lệ. | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-13 | **VALID** | Độ dài tối thiểu 1 ký tự hợp lệ cho `name`. | Giữ nguyên. |
+| TC-A1-14 | **INCOMPLETE** | FR-04 không quy định giới hạn 255 ký tự (chỉ FR-15 có 255 ký tự cho sản phẩm); AI tự áp đặt và dùng chuỗi mẫu không rõ độ dài chính xác. | Chuẩn hóa chuỗi đúng 255 ký tự UTF-8, coi đây là kiểm thử robustness biên độ dài hợp lý (`200 OK`). |
+| TC-A1-15 | **INCOMPLETE** | Tương tự TC-A1-14, spec không chốt ngưỡng 255 cho `name` của user; nếu server chấp nhận cần đảm bảo không 500, nếu giới hạn thì 400. | Sửa kỳ vọng: `400 Bad Request` (nếu có giới hạn) hoặc `200 OK` không lỗi `500`, ghi chú giới hạn không nêu trong FR-04. |
+| TC-A1-16 | **VALID** | Kiểm thử Unicode tiếng Việt và ký tự địa chỉ phổ biến. | Giữ nguyên. |
+| TC-A1-17 | **INCOMPLETE** | Spec FR-04 không quy định độ dài tối đa cho `shipping_address`. | Đánh dấu là robustness check (không crash `500`, chấp nhận `200` hoặc `400`). |
+| TC-A1-18 | **VALID** | Kiểm thử sai kiểu dữ liệu (`number` thay cho `string`, dễ mất số `0` đầu). | Giữ nguyên (`400 Bad Request`). |
+| TC-A1-19 | **VALID** | Luồng `PUT` -> `GET` kiểm tra persistence đúng nghiệp vụ. | Giữ nguyên (nhớ khôi phục dữ liệu sau test). |
+| TC-A1-20 | **INCOMPLETE** | AI mặc định `PUT` giữ nguyên field cũ nhưng không thêm bước `GET /api/users/me` để kiểm chứng field bị bỏ qua không bị ghi đè thành `null`. | Bổ sung bước `GET /api/users/me` ngay sau `PUT` để assert `name` và `shipping_address` không bị `null`. |
+| TC-A1-21 | **INCOMPLETE** | Oracle của AI mơ hồ (*"400 hoặc không đổi"*), thiếu kiểm chứng `GET /api/users/me` xem `email` có bị đổi không. | Sửa: kiểm tra hoặc trả về `400`, hoặc nếu `200` thì gọi `GET /api/users/me` bắt buộc `email` phải giữ nguyên giá trị ban đầu. |
+| TC-A1-22 | **INVALID** | Đặc tả FR-02 chỉ khóa **đăng nhập** trong 30 giây khi sai mật khẩu 3 lần; không quy định thu hồi JWT đã cấp trước đó trên `GET /api/users/me`, và AI không nêu bước tạo trạng thái khóa trước khi test. | Loại khỏi bộ test yêu cầu `403` trên `GET /api/users/me`; chuyển thành test kiểm tra tài khoản hợp lệ vẫn đọc được hồ sơ hoặc ghi chú JWT stateless theo thiết kế. |
+| TC-A1-23 | **VALID** | Kiểm tra tính idempotent của `PUT`. | Giữ nguyên. |
+| TC-A1-24 | **VALID** | Admin vẫn có quyền dùng `/api/users/me` cho hồ sơ của mình. | Giữ nguyên. |
+| TC-A1-25 | **VALID** | Đúng SEC-02 (`GET` thiếu token -> `401`). | Giữ nguyên. |
+| TC-A1-26 | **VALID** | Đúng SEC-02 (`PUT` thiếu token -> `401`). | Giữ nguyên. |
+| TC-A1-27 | **VALID** | Thiếu prefix `Bearer ` -> token rỗng -> `401`. | Giữ nguyên. |
+| TC-A1-28 | **VALID** | JWT sai định dạng/chữ ký -> `403` (hoặc `401`). | Giữ nguyên. |
+| TC-A1-29 | **VALID** | JWT bị sửa payload làm sai chữ ký -> `403`. | Giữ nguyên. |
+| TC-A1-30 | **VALID** | Đúng SEC-06 (ngăn leo thang `role: "admin"`). *Lưu ý:* phải chạy trên user thử nghiệm riêng để không làm hỏng quyền của `test@eshop.com` cho các test sau nếu SUT dính bug. | Giữ nguyên, thêm ghi chú cô lập bằng tài khoản test riêng. |
+| TC-A1-31 | **VALID** | Kiểm tra `role` giá trị lạ `"superadmin"`. | Giữ nguyên (chạy trên user riêng). |
+| TC-A1-32 | **VALID** | Đúng SEC-01: response không được lộ `password` hay `reset_token`. | Giữ nguyên. |
+| TC-A1-33 | **VALID** | Ngăn IDOR qua body parameter `"id": 1`. | Giữ nguyên + thêm `GET` kiểm tra hồ sơ user hiện tại mới đổi, user 1 không đổi. |
+| TC-A1-34 | **INCOMPLETE** | AI chưa kiểm chứng bảng `users` vẫn nguyên vẹn và giá trị lưu chỉ là chuỗi literal sau SQLi. | Bổ sung bước `GET /api/users/me` và `GET /api/products` sau SQLi để xác nhận DB không bị phá hủy. |
+| TC-A1-35 | **INCOMPLETE** | Ở tầng API JSON, server có thể trả `200` (vì SEC-04 yêu cầu escape khi hiển thị UI hoặc sanitize ở input). AI không nêu rõ kiểm tra ở API vs lưu trữ. | Chuẩn hóa: API trả `400` hoặc `200` nhưng không trả về HTML render trực tiếp (`Content-Type: application/json`). |
+| TC-A1-36 | **INCOMPLETE** | Schema check quá sơ sài, bỏ sót `phone`, `shipping_address`, kiểm tra `additionalProperties` / trường cấm (`password`). | Viết JSON Schema đầy đủ bằng `tv4` trong Postman Test Script. |
+| TC-A1-37 | **VALID** | Kiểm tra cấu trúc JSON trả về của `PUT /api/users/me`. | Giữ nguyên. |
+| TC-A1-38 | **VALID** | Kiểm tra cấu trúc JSON báo lỗi có trường `error`. | Giữ nguyên. |
+| TC-A1-39 | **INCOMPLETE** | Nếu server lỡ trả `200` với `{}`, AI chưa kiểm tra các trường cũ có bị ghi thành `null` hay không. | Bổ sung assert: kỳ vọng `400 Bad Request`; đồng thời kiểm chứng dữ liệu cũ không bị mất. |
+| TC-A1-40 | **INCOMPLETE** | AI gộp chung 2 lỗi khác nhau (JSON sai cú pháp vs sai `Content-Type: text/plain`) vào 1 test case. | Tách thành 2 trường hợp rõ ràng: (a) Raw malformed JSON -> `400`, (b) `text/plain` / missing body -> tách sang test mở rộng `TC-A1-EXT-02`. |
+
+**Tổng kết Audit API 1 (40 cases AI sinh):**
+- **VALID:** 28 (70.0%)
+- **INCOMPLETE:** 10 (25.0%)
+- **INVALID:** 2 (5.0% — `TC-A1-09`, `TC-A1-22`)
+
+---
+
+## Phần 3. Mở rộng test case của sinh viên (+6 test case AI bỏ sót)
+
+| ID | Nhóm | Endpoint | Mô tả kịch bản mở rộng | Dữ liệu / Cách thực hiện | Kết quả kỳ vọng | Lý do AI bỏ sót |
+|---|---|---|---|---|---|---|
+| **TC-A1-EXT-01** | Security / SEC-06 (State Persistence) | `PUT /api/users/me` → `POST /api/login` → `POST /api/admin/import-products` | **Leo thang đặc quyền xuyên phiên (Cross-request Escalation Chain):** User mới đăng ký gửi `PUT /api/users/me` với `{"role":"admin"}`, sau đó đăng nhập lại để lấy JWT mới và gọi endpoint Admin. | Đăng ký `esc_user@...`, gửi `PUT` kèm `"role":"admin"`, login lại, gọi `GET /api/admin/users`. | `PUT` phải từ chối/bỏ qua `role`; đăng nhập lại JWT vẫn phải là `role="user"` và bị chặn `403` ở API Admin. | AI chỉ kiểm tra status HTTP đơn lẻ của `PUT` mà không thiết kế chuỗi tấn công **Cập nhật → Re-login → Gọi API Admin** để phát hiện lỗ hổng sinh JWT admin thật sự. |
+| **TC-A1-EXT-02** | Robustness / Express 5 Body | `PUT /api/users/me` | Gửi request `PUT` **không có body** và không có `Content-Type: application/json`. | Gửi `PUT /api/users/me` body rỗng hoàn toàn, bỏ header `Content-Type`. | `400 Bad Request` (JSON lỗi hợp lệ), **không** trả `500 Internal Server Error` HTML crash. | AI quen test `{}` (JSON rỗng) nên bỏ qua đặc thù Express 5 `body-parser`: khi thiếu body + Content-Type, `req.body` là `undefined`, gây lỗi `TypeError` khi destructuring. |
+| **TC-A1-EXT-03** | Security / SEC-01 + SEC-07 | `POST /api/forgot-password` → `GET /api/users/me` | Kiểm tra **rò rỉ mã OTP (`reset_token`)** qua `GET /api/users/me` sau khi người dùng từng kích hoạt quên mật khẩu. | Gọi `POST /api/forgot-password` cho user, sau đó gọi `GET /api/users/me`. | Response `GET /api/users/me` tuyệt đối không được chứa `reset_token`, `password`, `login_attempts`, `locked_until`. | AI chỉ nghĩ tới trường `password`, không đối chiếu vòng đời dữ liệu từ FR-03 (`reset_token` ban đầu `null`, chỉ xuất hiện sau khi gọi forgot-password). |
+| **TC-A1-EXT-04** | State / Data Integrity | `PUT /api/users/me` → `GET /api/users/me` | Cập nhật 1 trường (`phone`), sau đó kiểm tra toàn bộ các trường còn lại (`name`, `shipping_address`) có bị ghi đè `null` hay không. | `PUT` chỉ gửi `{"phone":"0909123456"}` rồi `GET /api/users/me`. | Nếu `200 OK`, `name` và `shipping_address` phải giữ nguyên giá trị trước đó (không thành `null`). | AI giả định backend dùng ORM partial update (chỉ update trường có mặt), không lường tới câu SQL cứng `SET name=?, shipping_address=?, phone=?`. |
+| **TC-A1-EXT-05** | Security / SEC-02 (JWT `alg:none`) | `GET /api/users/me` | Tấn công JWT không chữ ký (`alg: "none"`). | Tạo token header `{"alg":"none","typ":"JWT"}` + payload `{"id":1,"role":"admin"}` + phần signature rỗng `header.payload.`. | `401` hoặc `403`, tuyệt đối không giải mã thành user 1. | AI chỉ sinh payload token giả chuỗi ngẫu nhiên (`invalid.jwt.token`), không kiểm thử vector tấn công chuẩn JWT `alg: none`. |
+| **TC-A1-EXT-06** | State / Edge Case | `GET /api/users/me` | Token JWT còn chữ ký hợp lệ nhưng tài khoản tương ứng trong DB đã bị xóa bởi Admin. | Admin xóa user tạm → dùng token của user đó gọi `GET /api/users/me`. | `401`/`404` với JSON lỗi rõ ràng, không trả `200 OK` rỗng. | AI giả định user trong token hợp lệ luôn tồn tại trong DB, không xét trạng thái tài khoản bị xóa giữa phiên. |
+
+> **Tổng số test case API 1 (FR-04) sau Audit & Extend:** 40 (AI sinh, giữ/sửa 39) + 6 (Mở rộng) = **46 test cases** (trong đó 45 test cases thực thi tự động trên Newman; `TC-A1-22` loại bỏ do sai đặc tả và ghi nhận rõ trong bảng Audit).
