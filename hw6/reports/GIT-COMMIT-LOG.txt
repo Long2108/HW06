@@ -1,4 +1,30 @@
-﻿commit 47da223f00639fea0922db12eea07f74599a032f
+﻿commit 3a23df8398e906c6b4d29f4b367acae5ac00f7b2
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-06 00:14:35 +0700
+
+    docs(hw6): attach GitHub Actions and Issues screenshots and zip packager
+
+ hw6/README.md                             |   6 +++---
+ hw6/pdf/23120058_HW06_Main_Report.pdf     | Bin 105733 -> 397388 bytes
+ hw6/reports/BUG-REPORT.md                 |  23 +++++++++++----------
+ hw6/reports/CICD-REPORT.md                |   8 ++++++--
+ hw6/reports/screenshots/ci-run-fail.png   | Bin 0 -> 78030 bytes
+ hw6/reports/screenshots/ci-run-pass.png   | Bin 0 -> 73292 bytes
+ hw6/reports/screenshots/github-issues.png | Bin 0 -> 130969 bytes
+ hw6/scripts/build_artifacts.py            |  10 +++++++++
+ hw6/scripts/make_submission_zip.ps1       |  33 ++++++++++++++++++++++++++++++
+ 9 files changed, 64 insertions(+), 16 deletions(-)
+
+commit 359cb172dfc0979ca0ef9cc201539d57d54cf471
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-06 00:10:03 +0700
+
+    docs(hw6): refresh Git commit log
+
+ hw6/reports/GIT-COMMIT-LOG.txt | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
+
+commit 47da223f00639fea0922db12eea07f74599a032f
 Author: Long2108 <vulong218205@gmail.com>
 Date:   2026-12-06 00:10:02 +0700
 
