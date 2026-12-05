@@ -1,0 +1,129 @@
+﻿commit 40fc433b985bc1860c53280540ca3854e0112dd7
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:58:26 +0700
+
+    docs(hw6): add Agent Skill, main/audit/critique/bug/CICD reports, Excel and PDF deliverables
+
+ hw6/README.md                                      |  57 +++
+ .../eshop-api-test-generator/DIAGRAM-GUIDE.md      |  28 ++
+ hw6/agent-skill/eshop-api-test-generator/SKILL.md  |  36 ++
+ .../eshop-api-test-generator/pseudocode.py         | 125 +++++++
+ hw6/pdf/23120058_HW06_AI_Audit_Report.pdf          | Bin 0 -> 88742 bytes
+ hw6/pdf/23120058_HW06_AI_Critique.pdf              | Bin 0 -> 82174 bytes
+ hw6/pdf/23120058_HW06_Main_Report.pdf              | Bin 0 -> 105688 bytes
+ hw6/reports/AI-AUDIT-REPORT.md                     |  59 ++++
+ hw6/reports/AI-CRITIQUE.md                         |   6 +
+ hw6/reports/BUG-REPORT.md                          |  76 ++++
+ hw6/reports/CICD-REPORT.md                         |  57 +++
+ hw6/reports/HW06-REPORT.md                         |  81 +++++
+ hw6/scripts/build_artifacts.py                     | 387 +++++++++++++++++++++
+ hw6/test-cases/23120058_HW06_TestCases.xlsx        | Bin 0 -> 32953 bytes
+ 14 files changed, 912 insertions(+)
+
+commit 5a1c2f22af23a8d764fd45d6b4f337e0959f82e4
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:56:03 +0700
+
+    ci(hw6): enable SEC-06 role escalation gate (1 test case failing)
+
+ hw6/postman/eshop-ci-gate.postman_collection.json |  49 ++++++++++++++++++++++
+ hw6/reports/ci-sample-fail-console.txt            | Bin 0 -> 8766 bytes
+ 2 files changed, 49 insertions(+)
+
+commit c116ab8e5b6417b8602ff61d553cc968353863b8
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:55:30 +0700
+
+    ci(hw6): add GitHub Actions workflow and passing CI gate suite
+
+ .github/workflows/hw06-api-tests.yml              |  68 +++
+ hw6/postman/eshop-ci-gate.postman_collection.json | 495 ++++++++++++++++++++++
+ hw6/reports/ci-sample-pass-console.txt            | Bin 0 -> 6994 bytes
+ hw6/scripts/build_ci_gate.py                      | 117 +++++
+ 4 files changed, 680 insertions(+)
+
+commit 06c0545d0fea51af6680a2a3d1fa5c4b484202b1
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:54:54 +0700
+
+    test(postman): add OpenAPI spec, Postman collections, data files, and Newman execution reports
+
+ hw6/data/import-products-cases.csv                 |      7 +
+ hw6/data/profile-update-cases.json                 |     34 +
+ hw6/openapi/eshop-openapi.yaml                     |    246 +
+ hw6/postman/eshop-ci.postman_environment.json      |     13 +
+ .../eshop-data-driven.postman_collection.json      |    130 +
+ .../eshop-hw06-api-tests.postman_collection.json   |   7766 +
+ hw6/postman/eshop-local.postman_environment.json   |     13 +
+ hw6/postman/eshop-mock.postman_collection.json     |    142 +
+ hw6/reports/newman-cli-console.txt                 |    Bin 0 -> 231114 bytes
+ hw6/reports/newman-data-driven-console.txt         |    Bin 0 -> 10782 bytes
+ hw6/reports/newman-data-driven-report.html         |   4228 +
+ hw6/reports/newman-report.html                     |  47100 ++++
+ hw6/reports/newman-report.json                     | 250142 ++++++++++++++++++
+ hw6/scripts/build_postman.py                       |   1859 +
+ 14 files changed, 311680 insertions(+)
+
+commit 32be4b7ba60137531cb8ab1f508098383943ef5a
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:49:50 +0700
+
+    test(api3): audit 40 AI cases and extend 6 human cases for FR-16
+
+ hw6/test-cases/api3-fr16-import-products.md | 67 +++++++++++++++++++++++++++++
+ 1 file changed, 67 insertions(+)
+
+commit d27f3ea0c6bceaaa74cd714527ed6d1fdb9f0521
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:49:24 +0700
+
+    test(api3): generate 40 AI test cases for FR-16 import-products API
+
+ hw6/test-cases/api3-fr16-import-products.md | 60 +++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+commit bf19cf8f42ceee2d7c4b51446d8876f87bd00803
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:47:57 +0700
+
+    test(api2): audit 38 AI cases and extend 6 human cases for FR-11
+
+ hw6/test-cases/api2-fr11-orders.md | 65 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 65 insertions(+)
+
+commit f822b8b452bb402745a046eed6b33b8961423003
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:47:29 +0700
+
+    test(api2): generate 38 AI test cases for FR-11 order history APIs
+
+ hw6/test-cases/api2-fr11-orders.md | 58 ++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 58 insertions(+)
+
+commit 0ed3bab8086a285ff60706899211689a4ce8f7a2
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:47:08 +0700
+
+    test(api1): audit 40 AI cases and extend 6 human cases for FR-04
+
+ hw6/test-cases/api1-fr04-profile.md | 72 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+
+commit 7b1b6fecb78aed5a831afdf313dc05fdace7791c
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:46:33 +0700
+
+    test(api1): generate 40 AI test cases for FR-04 profile APIs
+
+ hw6/test-cases/api1-fr04-profile.md | 60 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+
+commit 55c5a56f5bca1ef3a238916541ce1249e8a06536
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-05 22:45:58 +0700
+
+    chore(hw6): initialize Newman, htmlextra, and test workspace
+
+ hw6/.gitignore   |  2 ++
+ hw6/package.json | 13 +++++++++++++
+ 2 files changed, 15 insertions(+)
