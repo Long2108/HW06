@@ -1,0 +1,68 @@
+name: HW06 EShop API Tests (Newman)
+
+on:
+  push:
+    branches: [ main, long ]
+  pull_request:
+    branches: [ main, long ]
+  workflow_dispatch:
+
+jobs:
+  api-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Backend dependencies
+        working-directory: backend
+        run: npm ci || npm install
+
+      - name: Install HW06 Newman dependencies
+        working-directory: hw6
+        run: npm ci || npm install
+
+      - name: Start EShop Backend Server
+        run: |
+          nohup node backend/server.js > backend.log 2>&1 &
+          for i in $(seq 1 30); do
+            if curl -s http://127.0.0.1:3000/api/products >/dev/null; then
+              echo "Backend is ready on http://127.0.0.1:3000"
+              break
+            fi
+            sleep 1
+          done
+
+      - name: Run CI Regression Gate (Newman - Strict Pass/Fail)
+        run: |
+          npx --prefix hw6 newman run hw6/postman/eshop-ci-gate.postman_collection.json \
+            -e hw6/postman/eshop-ci.postman_environment.json \
+            -r cli,htmlextra \
+            --reporter-htmlextra-export hw6/reports/ci-gate-report.html
+
+      - name: Run Full HW06 Audited Suite (134 Cases - Diagnostic Artifact)
+        if: always()
+        run: |
+          npx --prefix hw6 newman run hw6/postman/eshop-hw06-api-tests.postman_collection.json \
+            -e hw6/postman/eshop-ci.postman_environment.json \
+            -r cli,htmlextra,json \
+            --reporter-htmlextra-export hw6/reports/ci-full-report.html \
+            --reporter-json-export hw6/reports/ci-full-report.json \
+            --suppress-exit-code
+
+      - name: Upload Newman Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hw06-newman-reports
+          path: |
+            hw6/reports/ci-gate-report.html
+            hw6/reports/ci-full-report.html
+            hw6/reports/ci-full-report.json
+            backend.log
