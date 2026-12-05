@@ -3,7 +3,7 @@
 > **Sinh viên:** Vũ Hoàng Long — MSSV: `23120058`  
 > **Môn học:** Kiểm thử Phần mềm — Bài tập HW06 (API Testing)  
 > **SUT:** EShop Backend (`http://localhost:3000`)  
-> **Repository:** `https://github.com/Long2108/eshop-sut` (nhánh `long`)
+> **Repository:** `https://github.com/Long2108/HW06` (nhánh `main`)
 
 ---
 

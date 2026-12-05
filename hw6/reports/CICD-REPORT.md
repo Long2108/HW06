@@ -2,7 +2,7 @@
 
 > **Sinh viên:** Vũ Hoàng Long (`23120058`)  
 > **Workflow file:** `.github/workflows/hw06-api-tests.yml`  
-> **Repository:** `https://github.com/Long2108/eshop-sut` (nhánh `long`)
+> **Repository:** `https://github.com/Long2108/HW06` (nhánh `main`)
 
 ---
 
@@ -27,7 +27,7 @@ Pipeline được cấu hình bằng **GitHub Actions** tại `.github/workflows
   - `requests`: **11 executed, 0 failed**
   - `assertions`: **13 executed, 0 failed (100% PASS)**
   - `Exit Code`: **0**
-- **Link GitHub Actions Run:** *(Sinh viên điền link sau khi push commit `c116ab8` lên GitHub)*
+- **Link GitHub Actions Run:** https://github.com/Long2108/HW06/actions/runs/47545304264 (Conclusion: `success` ✅)
 - **Ảnh chụp minh chứng:** *(Đặt tại `hw6/reports/screenshots/ci-run-pass.png`)*
 
 ### Sample Commit 2 — Có đúng 1 test case THẤT BẠI (1 Failing Test Case)
@@ -38,7 +38,7 @@ Pipeline được cấu hình bằng **GitHub Actions** tại `.github/workflows
   - `assertions`: **14 executed, 1 failed**
   - Chi tiết lỗi: `AssertionError: [SEC-06] Must reject role=admin with 400 or 403 — expected 200 to be one of [ 400, 403 ]`
   - `Exit Code`: **1 (CI Pipeline Failed như kỳ vọng)**
-- **Link GitHub Actions Run:** *(Sinh viên điền link sau khi push commit `5a1c2f2` lên GitHub)*
+- **Link GitHub Actions Run:** https://github.com/Long2108/HW06/actions/runs/47545418791 (Conclusion: `failure` ❌)
 - **Ảnh chụp minh chứng:** *(Đặt tại `hw6/reports/screenshots/ci-run-fail.png`)*
 
 ---

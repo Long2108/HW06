@@ -1,7 +1,7 @@
 # HW06 — API Testing (EShop SUT)
 
 > **Sinh viên:** Vũ Hoàng Long — **MSSV:** `23120058`  
-> **Repository công khai:** `https://github.com/Long2108/eshop-sut` (nhánh `long`)  
+> **Repository công khai:** `https://github.com/Long2108/HW06` (nhánh `main`)  
 > **3 API đã chọn (không trùng nhóm):**
 > 1. **Pool A (`FR-04`)**: `GET /api/users/me`, `PUT /api/users/me`
 > 2. **Pool B (`FR-11`)**: `GET /api/orders/my-orders`, `GET /api/orders/:id`

@@ -63,7 +63,7 @@
 
 ## 3. Hướng dẫn tạo GitHub Issues & Đính kèm Ảnh chụp (Action của sinh viên)
 
-Theo mục 6.5 & mục 14 của đề bài, sinh viên cần mở trang **GitHub Issues** của repository công khai (`https://github.com/Long2108/eshop-sut/issues`), tạo các issue tương ứng với các nhóm lỗi nghiêm trọng trên (tối thiểu 6–12 issues rõ ràng cho BUG-01..BUG-12), chụp ảnh màn hình từng issue (hoặc trang Issues + chi tiết issue) và lưu vào `hw6/reports/screenshots/issue-*.png` trước khi nén file nộp.
+Theo mục 6.5 & mục 14 của đề bài, sinh viên cần mở trang **GitHub Issues** của repository công khai (`https://github.com/Long2108/HW06/issues`), tạo các issue tương ứng với các nhóm lỗi nghiêm trọng trên (tối thiểu 6–12 issues rõ ràng cho BUG-01..BUG-12), chụp ảnh màn hình từng issue (hoặc trang Issues + chi tiết issue) và lưu vào `hw6/reports/screenshots/issue-*.png` trước khi nén file nộp.
 
 ### Danh sách Issue gợi ý để tạo nhanh trên GitHub:
 1. `[BUG-01][Critical][FR-04/SEC-06] PUT /api/users/me allows privilege escalation via role field`
