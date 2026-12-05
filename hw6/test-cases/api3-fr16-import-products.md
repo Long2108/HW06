@@ -58,3 +58,70 @@
 | TC-A3-38 | Robustness | `POST /api/admin/import-products` | Payload JSON sai cú pháp | Raw text `{"products": [` | `400 Bad Request` |
 | TC-A3-39 | Domain/Valid | `POST /api/admin/import-products` | Tên sản phẩm chứa Unicode tiếng Việt & emoji | `products: [{name:"Ốp lưng iPhone 15 ✨",price:150000,category_id:3}]` | `200 OK`, `inserted: 1` |
 | TC-A3-40 | State/Atomic | `POST /api/admin/import-products` | Dòng 1 hợp lệ, dòng 2 có `price = -100` (kiểm tra lỗi cuối lô) | 2 dòng (dòng 1 đúng, dòng 2 giá âm) | `400 Bad Request`, `inserted: 0`, rollback dòng 1 |
+
+---
+
+## Phần 2. Rà soát của con người — Human Audit (40 test case)
+
+| ID | Đánh giá | Lý do rà soát | Hiệu chỉnh sau Audit |
+|---|---|---|---|
+| TC-A3-01 | **VALID** | Đúng đặc tả §6.3 và FR-16. | Giữ nguyên. |
+| TC-A3-02 | **VALID** | Đúng kịch bản import nhiều dòng hợp lệ. | Giữ nguyên. |
+| TC-A3-03 | **INCOMPLETE** | FR-15 yêu cầu danh mục là **bắt buộc**; đặc tả §6.3 không quy định `category_id` mặc định = `1` khi thiếu, dù code `server.js` tự gán `|| 1`. | Giữ theo spec: thiếu `category_id` nên bị báo lỗi hoặc phải kiểm chứng rõ hành vi thực tế của endpoint. |
+| TC-A3-04 | **INVALID** | `api_specification.md` §6.3 quy định rõ đây là API nhận **JSON Array** (`{"products": [...]}`), vì CSV được parse phía frontend trước khi gửi lên backend. Server không hỗ trợ `multipart/form-data`. | Sửa: đánh dấu `INVALID` theo đặc tả API §6.3; giữ kiểm thử từ chối `multipart/form-data` hoặc sai `Content-Type` ở mức `400/415`. |
+| TC-A3-05 | **VALID** | Đúng kiểm tra mảng rỗng (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-06 | **VALID** | Thiếu trường `products` -> `400 Bad Request`. | Giữ nguyên. |
+| TC-A3-07 | **VALID** | `products` sai kiểu -> `400 Bad Request`. | Giữ nguyên. |
+| TC-A3-08 | **VALID** | Biên dưới độ dài `name = 1`. | Giữ nguyên. |
+| TC-A3-09 | **VALID** | Biên trên độ dài `name = 255` theo FR-15. | Giữ nguyên. |
+| TC-A3-10 | **INVALID** | AI tự suy đoán `price = 0` hợp lệ cho "quà tặng 0đ", nhưng `README.md` FR-15 & FR-16 yêu cầu bắt buộc: *"`price` phải là số dương (`> 0`)"*. | Sửa kỳ vọng từ `200 OK` thành **`400 Bad Request`** (từ chối `price = 0`). |
+| TC-A3-11 | **VALID** | Biên dương nhỏ nhất cho số nguyên (`price = 1`). | Giữ nguyên. |
+| TC-A3-12 | **VALID** | Giá âm vi phạm FR-15/FR-16 (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-13 | **VALID** | Vượt ngưỡng 255 ký tự của FR-15 (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-14 | **VALID** | `name` rỗng vi phạm FR-16 (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-15 | **VALID** | `name` toàn khoảng trắng là rỗng về mặt nghiệp vụ (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-16 | **VALID** | `price` không phải số (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-17 | **VALID** | Thiếu `price` (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-18 | **VALID** | `category_id` không tồn tại vi phạm FR-15 (`400 Bad Request`). | Giữ nguyên. |
+| TC-A3-19 | **VALID** | Kiểm thử chuỗi có dấu phẩy/nháy kép sau khi parse CSV RFC 4180. | Giữ nguyên. |
+| TC-A3-20 | **INCOMPLETE** | AI mới kiểm tra `inserted: 0` trên JSON response của `POST`, chưa gọi `GET /api/products` để chứng minh dòng 1 thực sự không lọt vào database! | Bổ sung bước gọi `GET /api/products?search=...` sau `POST` để xác nhận rollback thực sự trong CSDL. |
+| TC-A3-21 | **INVALID** | AI đề xuất `207 Multi-Status` / `inserted: 2` (partial success). Điều này **vi phạm trực tiếp** FR-16: *"Nếu có lỗi ở bất kỳ dòng nào, toàn bộ import phải được rollback (giao dịch nguyên tử — all-or-nothing)"*. | Sửa kỳ vọng thành **`400 Bad Request`, `inserted: 0`**, rollback cả dòng 1 và dòng 3. |
+| TC-A3-22 | **VALID** | Luồng end-to-end `POST` -> `GET /api/products`. | Giữ nguyên. |
+| TC-A3-23 | **INCOMPLETE** | Oracle mơ hồ (*"200 hoặc xử lý nhất quán"*). | Chuẩn hóa: spec không cấm trùng tên sản phẩm khi import nên kỳ vọng `200 OK`, `inserted: 1` mỗi lần, không 500. |
+| TC-A3-24 | **VALID** | Kiểm tra batch 20 sản phẩm. | Giữ nguyên. |
+| TC-A3-25 | **VALID** | Đúng SEC-02 (thiếu token -> `401`). | Giữ nguyên. |
+| TC-A3-26 | **VALID** | Đúng SEC-02 (JWT sai -> `403`). | Giữ nguyên. |
+| TC-A3-27 | **VALID** | Đúng SEC-03 & FR-12 (User thường bị chặn `403`). | Giữ nguyên. |
+| TC-A3-28 | **VALID** | Sai auth scheme `Basic` -> `401`. | Giữ nguyên. |
+| TC-A3-29 | **INCOMPLETE** | Thiếu bước kiểm chứng `GET /api/products` sau khi gửi SQLi payload để chắc chắn bảng `products` còn nguyên dữ liệu. | Bổ sung kiểm chứng bảng `products` sau payload SQLi. |
+| TC-A3-30 | **INCOMPLETE** | Cần làm rõ kiểm tra `Content-Type: application/json` không render HTML và kiểm tra `imageUrl` scheme `javascript:`. | Chuẩn hóa assertion: reject `javascript:` hoặc không trả HTML. |
+| TC-A3-31 | **VALID** | Ngăn giả mạo quyền admin qua custom header/body. | Giữ nguyên. |
+| TC-A3-32 | **INCOMPLETE** | Schema check cần viết thành JSON Schema `tv4` đầy đủ (`additionalProperties`, kiểu phần tử trong `errors`). | Bổ sung `tv4` schema validation vào Postman script. |
+| TC-A3-33 | **VALID** | Đúng error schema cho `products: []`. | Giữ nguyên. |
+| TC-A3-34 | **VALID** | Kiểm tra response header `Content-Type`. | Giữ nguyên. |
+| TC-A3-35 | **VALID** | Phần tử mảng là `null` không được gây `500` crash. | Giữ nguyên. |
+| TC-A3-36 | **INCOMPLETE** | `database.js` khai báo `price INTEGER`, AI không xét việc giá thập phân bị lưu nguyên hoặc ép kiểu hay từ chối. | Chuẩn hóa: kiểm tra không crash `500` và giá lưu trữ là số dương hợp lệ. |
+| TC-A3-37 | **VALID** | `category_id` âm (`-1`) phải bị từ chối `400`. | Giữ nguyên. |
+| TC-A3-38 | **VALID** | JSON malformed -> `400 Bad Request`. | Giữ nguyên. |
+| TC-A3-39 | **VALID** | Unicode & emoji trong tên sản phẩm. | Giữ nguyên. |
+| TC-A3-40 | **INCOMPLETE** | Tương tự `TC-A3-20`, thiếu kiểm chứng `GET /api/products` xác nhận dòng 1 không lọt vào DB. | Bổ sung bước kiểm chứng DB qua `GET /api/products`. |
+
+**Tổng kết Audit API 3 (40 cases AI sinh):**
+- **VALID:** 29 (72.5%)
+- **INCOMPLETE:** 8 (20.0%)
+- **INVALID:** 3 (7.5% — `TC-A3-04`, `TC-A3-10`, `TC-A3-21`)
+
+---
+
+## Phần 3. Mở rộng test case của sinh viên (+6 test case AI bỏ sót)
+
+| ID | Nhóm | Endpoint | Mô tả kịch bản mở rộng | Dữ liệu / Cách thực hiện | Kết quả kỳ vọng | Lý do AI bỏ sót |
+|---|---|---|---|---|---|---|
+| **TC-A3-EXT-01** | State / Atomic DB Probe | `POST /api/admin/import-products` → `GET /api/products?search=...` | **Kiểm chứng Rollback thực tế trong SQLite:** Gửi dòng 1 hợp lệ mang tên duy nhất (`"ProbeRollback_HW6"`) + dòng 2 lỗi (`name: ""`), sau đó truy vấn `GET /api/products` tìm `"ProbeRollback_HW6"`. | Batch 2 dòng (1 đúng, 2 rỗng `name`) → gọi `GET /api/products?search=ProbeRollback_HW6`. | `POST` phải trả `400`, `inserted: 0`, và **`GET /api/products` trả về `[]`** (thực tế phát hiện bug: dòng 1 vẫn bị insert vào DB!). | AI chỉ tin vào response `POST` mà không kiểm tra side-effect thật dưới DB bằng API đọc lại. |
+| **TC-A3-EXT-02** | Robustness / Express 5 Body | `POST /api/admin/import-products` | Gửi request `POST` hoàn toàn không có body và không có `Content-Type: application/json`. | Token Admin, body rỗng, bỏ `Content-Type`. | `400 Bad Request` JSON lỗi (`"Không có dữ liệu..."`), không `500 TypeError` HTML crash. | AI chỉ thử `{}` (parsed JSON) nên bỏ sót bug `req.body === undefined` của Express 5. |
+| **TC-A3-EXT-03** | Domain / JS Falsy Coercion | `POST /api/admin/import-products` | Truyền `category_id: 0` để phát hiện lỗi ép giá trị falsy (`row.category_id || 1` tự biến `0` thành `1`). | `[{name:"SP Category 0",price:25000,category_id:0}]` → kiểm tra lại `category_id` thực tế lưu trên sản phẩm. | `400 Bad Request` vì `category_id = 0` không tồn tại (không được âm thầm đổi thành `1`). | AI chỉ thử `-1` và `99999`, bỏ qua bẫy JavaScript falsy `0 || 1`. |
+| **TC-A3-EXT-04** | Security / SEC-05 + Survival Check | `POST /api/admin/import-products` → `GET /api/products` | Sau khi gửi chuỗi SQLi phức tạp trong batch import, gọi lại `GET /api/products` đếm số sản phẩm gốc còn nguyên vẹn. | Batch chứa `name: "Test'); DELETE FROM products;--"` → `GET /api/products`. | Bảng `products` vẫn còn nguyên các sản phẩm ban đầu (>= 5 sản phẩm). | AI không gắn hậu kiểm trạng thái DB sau payload SQL injection. |
+| **TC-A3-EXT-05** | Domain / JSON Type Confusion | `POST /api/admin/import-products` | Truyền `price: true` (kiểu boolean) hoặc `price: null` trong JSON. | `[{name:"SP Boolean Price",price:true,category_id:1}]` | `400 Bad Request` (boolean không phải số tiền hợp lệ). | AI chỉ nghĩ tới string `"abc"` và số âm cho `price`, bỏ qua JSON boolean bị SQLite ép thành `1`. |
+| **TC-A3-EXT-06** | State / Multi-row Late Failure Rollback | `POST /api/admin/import-products` → `GET /api/products` | Lô 4 dòng: dòng 1, 2, 3 hợp lệ (`"BatchLate_1..3"`), dòng 4 lỗi giá âm (`price: -999`). | Import 4 dòng → kiểm tra `GET /api/products?search=BatchLate_`. | `400 Bad Request`, `inserted: 0`, không có bất kỳ dòng nào trong 3 dòng đầu lọt vào DB. | AI chỉ viết test 2 dòng đơn giản, không kiểm tra vòng lặp nhiều dòng khi lỗi nằm ở dòng cuối cùng. |
+
+> **Tổng số test case API 3 (FR-16) sau Audit & Extend:** 40 (AI sinh, giữ/sửa 39; `TC-A3-04` sửa thành test từ chối multipart, `TC-A3-10` & `TC-A3-21` sửa theo spec) + 6 (Mở rộng) = **46 test cases**.
