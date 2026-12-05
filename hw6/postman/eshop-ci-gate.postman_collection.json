@@ -490,6 +490,55 @@
           }
         }
       ]
+    },
+    {
+      "name": "CI-12 [FR-04 / SEC-06] Reject role=admin escalation in PUT /api/users/me",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{userToken}}",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/users/me",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "users",
+            "me"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Test User\", \"shipping_address\": \"123 Le Loi\", \"phone\": \"0912345678\", \"role\": \"admin\"}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"[SEC-06] Must reject role=admin with 400 or 403\", () => pm.expect(pm.response.code).to.be.oneOf([400, 403]));"
+            ]
+          }
+        }
+      ]
     }
   ]
 }
