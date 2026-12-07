@@ -51,7 +51,9 @@
 ## 4. Việc Sinh viên Cần Bổ sung Thủ công Trước khi Nộp `.zip` (Anti-AI-Cheat)
 
 1. **Tự vẽ sơ đồ kiến trúc Agent Skill (`diagram.png`):** Mở Excalidraw/Draw.io vẽ theo `hw6/agent-skill/eshop-api-test-generator/DIAGRAM-GUIDE.md` và lưu vào `hw6/agent-skill/eshop-api-test-generator/diagram.png`.
-2. **Ảnh chụp Postman Console `X-Student-Id: 23120058`:** Import `eshop-hw06-api-tests.postman_collection.json` + `eshop-local.postman_environment.json` vào Postman Desktop, chạy 1 request và chụp ảnh Console thấy `[HW06 Pre-request] X-Student-Id=23120058`.
-3. **Đóng gói file nộp:** Sau khi thêm 2 tệp trên, nén toàn bộ tài liệu thành `23120058_HW06_AI_API_<Grade>.zip` (ví dụ `23120058_HW06_AI_API_092.zip`).
+2. **Đóng gói file nộp:** Sau khi thêm `diagram.png`, chạy script đóng gói để tạo `23120058_HW06_AI_API_<Grade>.zip` (ví dụ `23120058_HW06_AI_API_092.zip`):
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File hw6/scripts/make_submission_zip.ps1 -StudentId 23120058 -Grade 092
+   ```
 
-*(Ghi chú: 8 GitHub Issues và ảnh chụp 2 GitHub Actions runs đã được tạo và lưu sẵn tại `hw6/reports/screenshots/`.)*
+*(Ghi chú: 8 GitHub Issues, ảnh chụp 2 GitHub Actions runs và ảnh chụp Postman Desktop Console `X-Student-Id=23120058` đã được lưu đầy đủ tại `hw6/reports/screenshots/`.)*

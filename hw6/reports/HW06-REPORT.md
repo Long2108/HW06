@@ -48,6 +48,9 @@ Quy trình 5 bước được thực hiện độc lập cho mỗi API và ghi n
 ### 3.3 Xác nhận Anti-AI-Cheat (`X-Student-Id` & Localhost Execution)
 - Pre-request script tại cấp Collection (`eshop-hw06-api-tests.postman_collection.json`) chèn `X-Student-Id: 23120058` cho **177/177** request và ghi `console.log("[HW06 Pre-request] X-Student-Id=23120058 ...")`.
 - Toàn bộ báo cáo HTML (`newman-report.html`, `newman-data-driven-report.html`) và JSON (`newman-report.json`) đều ghi nhận host mục tiêu thực tế là `http://localhost:3000`.
+- Ảnh chụp Postman Desktop Console (`hw6/reports/screenshots/postman-console.png`) xác nhận request `POST http://localhost:3000/api/login` (`200 OK`) kèm log `[HW06 Pre-request] X-Student-Id=23120058`:
+
+![Postman Console X-Student-Id](screenshots/postman-console.png)
 
 ---
 
