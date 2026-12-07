@@ -44,18 +44,3 @@ Pipeline được cấu hình bằng **GitHub Actions** tại `.github/workflows
 - **Ảnh chụp minh chứng:** `hw6/reports/screenshots/ci-run-fail.png`
 
 ![GitHub Actions Run #2 Failing](screenshots/ci-run-fail.png)
-
----
-
-## 3. Hướng dẫn Push 2 Sample Commits để kích hoạt đúng 2 GitHub Actions Runs
-
-Vì GitHub Actions sự kiện `push` chỉ tự chạy cho commit mới nhất nếu push nhiều commit cùng lúc, sinh viên thực hiện tuần tự 2 lệnh sau để có đủ 2 workflow run (1 xanh, 1 đỏ) trên tab **Actions**:
-
-```bash
-# Bước 1: Push Sample Commit A (All Passing) và đợi workflow xanh hoàn tất
-git push origin c116ab8:refs/heads/long
-
-# Bước 2: Sau khi Run #1 báo Passed (xanh), push tiếp phần còn lại (có Sample Commit B 5a1c2f2 và các commit báo cáo)
-git push origin long
-```
-*(Nếu muốn Run #2 đứng riêng tại `5a1c2f2` trên GitHub Actions trước khi push báo cáo cuối, push `git push origin 5a1c2f2:refs/heads/long` rồi mới `git push origin long`.)*
