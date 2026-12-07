@@ -71,7 +71,9 @@ Quy trình 5 bước được thực hiện độc lập cho mỗi API và ghi n
 ## 5. Tích hợp CI/CD & Thiết kế Agent Skill (Bloom G9.5)
 
 - **CI/CD (GitHub Actions):** Cấu hình tại `.github/workflows/hw06-api-tests.yml`, kèm 2 sample commit (`c116ab8` All Passing: 13/13 assertions pass; `5a1c2f2` 1 Failing: `CI-12 SEC-06` fail với exit code 1). Chi tiết tại [CICD-REPORT.md](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/reports/CICD-REPORT.md).
-- **Agent Skill (`eshop-api-test-generator`):** Thiết kế pipeline 5 giai đoạn từ đặc tả đầu vào (`api_specification.md`/`eshop-openapi.yaml` + `README.md`) qua 3 pass AI có kiểm soát và bộ lọc Pre-Audit trước khi Human Review & Export Postman. Chi tiết tại [SKILL.md](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/agent-skill/eshop-api-test-generator/SKILL.md) và [pseudocode.py](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/agent-skill/eshop-api-test-generator/pseudocode.py).
+- **Agent Skill (`eshop-api-test-generator`):** Thiết kế pipeline 5 giai đoạn từ đặc tả đầu vào (`api_specification.md`/`eshop-openapi.yaml` + `README.md`) qua 3 pass AI có kiểm soát và bộ lọc Pre-Audit trước khi Human Review & Export Postman. Chi tiết tại [SKILL.md](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/agent-skill/eshop-api-test-generator/SKILL.md), [pseudocode.py](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/agent-skill/eshop-api-test-generator/pseudocode.py), và sơ đồ tự vẽ [diagram.png](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/agent-skill/eshop-api-test-generator/diagram.png):
+
+![Agent Skill Architecture Diagram](../agent-skill/eshop-api-test-generator/diagram.png)
 - **OpenAPI 3.0 Spec (Optional):** Chuyển đổi và audit đặc tả tại [eshop-openapi.yaml](file:///C:/Users/vulon/Downloads/Eshop/eshop-sut/hw6/openapi/eshop-openapi.yaml).
 
 ---

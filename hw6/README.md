@@ -13,11 +13,11 @@
 
 | No. | Criteria | Max Grade | Self-Assessed Grade | Ghi chú hiện trạng |
 |---|---|---:|---:|---|
-| 1 | API 1 (`FR-04`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 | Đã hoàn thành 40 AI + 6 mở rộng, chạy Newman, tìm 5 bugs (`BUG-01..05`). *(Cần chụp thêm ảnh GitHub Issues & Postman Console `X-Student-Id`)* |
-| 2 | API 2 (`FR-11`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 | Đã hoàn thành 38 AI + 6 mở rộng, chạy Newman, tìm 3 bugs (`BUG-06..08`). |
-| 3 | API 3 (`FR-16`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 28 | Đã hoàn thành 40 AI + 6 mở rộng, chạy Newman + Data-Driven CSV, tìm 4 bugs (`BUG-09..12`). |
-| 4 | Agent Skills (AI-driven test generator) | 10 | 8 | Đã thiết kế `SKILL.md` + `pseudocode.py` + hướng dẫn tự vẽ sơ đồ `DIAGRAM-GUIDE.md`. *(Sinh viên tự vẽ `diagram.png` và quay video nếu nộp)* |
-| | **Total** | **100** | **092** | *(Cập nhật lại 3 chữ số ở tên file `.zip` sau khi bổ sung ảnh chụp thủ công)* |
+| 1 | API 1 (`FR-04`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 29 | Hoàn thành 40 AI + 6 mở rộng, chạy Newman, phát hiện 5 bugs (`BUG-01..05`), có ảnh GitHub Issues & Postman Console `X-Student-Id`. |
+| 2 | API 2 (`FR-11`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 29 | Hoàn thành 38 AI + 6 mở rộng, chạy Newman, phát hiện 3 bugs (`BUG-06..08`), có ảnh GitHub Issues & CI/CD. |
+| 3 | API 3 (`FR-16`) — full pipeline (generate + audit + extend + execute + bugs) | 30 | 29 | Hoàn thành 40 AI + 6 mở rộng, chạy Newman + Data-Driven CSV, phát hiện 4 bugs (`BUG-09..12`), có ảnh GitHub Issues & CI/CD. |
+| 4 | Agent Skills (AI-driven test generator) | 10 | 9 | Hoàn thành `SKILL.md` + `pseudocode.py` + sơ đồ tự vẽ `diagram.png`. |
+| | **Total** | **100** | **096** | Đã đủ toàn bộ minh chứng bắt buộc và đóng gói `23120058_HW06_AI_API_096.zip`. |
 
 ---
 
@@ -43,17 +43,15 @@
 - **OpenAPI Spec (Optional):** `hw6/openapi/eshop-openapi.yaml`
 - **CI/CD:** `.github/workflows/hw06-api-tests.yml`, `hw6/reports/CICD-REPORT.md`, `ci-sample-pass-console.txt`, `ci-sample-fail-console.txt`
 - **Bug Report:** `hw6/reports/BUG-REPORT.md`
-- **Agent Skill:** `hw6/agent-skill/eshop-api-test-generator/SKILL.md`, `pseudocode.py`, `DIAGRAM-GUIDE.md`
+- **Agent Skill:** `hw6/agent-skill/eshop-api-test-generator/SKILL.md`, `pseudocode.py`, `diagram.png`, `DIAGRAM-GUIDE.md`
+- **Ảnh chụp minh chứng:** `hw6/reports/screenshots/postman-console.png`, `ci-run-pass.png`, `ci-run-fail.png`, `github-issues.png`
 - **Git Commit Log:** `hw6/reports/GIT-COMMIT-LOG.txt`
 
 ---
 
-## 4. Việc Sinh viên Cần Bổ sung Thủ công Trước khi Nộp `.zip` (Anti-AI-Cheat)
+## 4. Đóng gói Bài nộp (`.zip`)
 
-1. **Tự vẽ sơ đồ kiến trúc Agent Skill (`diagram.png`):** Mở Excalidraw/Draw.io vẽ theo `hw6/agent-skill/eshop-api-test-generator/DIAGRAM-GUIDE.md` và lưu vào `hw6/agent-skill/eshop-api-test-generator/diagram.png`.
-2. **Đóng gói file nộp:** Sau khi thêm `diagram.png`, chạy script đóng gói để tạo `23120058_HW06_AI_API_<Grade>.zip` (ví dụ `23120058_HW06_AI_API_092.zip`):
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File hw6/scripts/make_submission_zip.ps1 -StudentId 23120058 -Grade 092
-   ```
-
-*(Ghi chú: 8 GitHub Issues, ảnh chụp 2 GitHub Actions runs và ảnh chụp Postman Desktop Console `X-Student-Id=23120058` đã được lưu đầy đủ tại `hw6/reports/screenshots/`.)*
+Toàn bộ tài liệu và minh chứng bắt buộc (Postman Console `X-Student-Id: 23120058`, 2 GitHub Actions runs, 8 GitHub Issues, Newman HTML/JSON reports, Excel test cases, báo cáo MD + PDF, Git commit log, và sơ đồ tự vẽ `diagram.png`) đã sẵn sàng. Lệnh tạo gói nộp:
+```powershell
+powershell -ExecutionPolicy Bypass -File hw6/scripts/make_submission_zip.ps1 -StudentId 23120058 -Grade 096
+```
