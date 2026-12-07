@@ -1,4 +1,25 @@
-﻿commit 2b209a928fe6e49e7f9efc6dc2ab65208791221d
+﻿commit b0d38641f39422d9a3ab8999afeec85c991e6b85
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-07 12:29:56 +0700
+
+    docs(hw6): add self-drawn Agent Skill diagram and finalize self-assessment
+
+ hw6/README.md                                      |  26 +-
+ .../eshop-api-test-generator/diagram.png           | Bin 0 -> 208582 bytes
+ hw6/pdf/23120058_HW06_Main_Report.pdf              | 569 +++++++++++----------
+ hw6/reports/HW06-REPORT.md                         |   4 +-
+ 4 files changed, 313 insertions(+), 286 deletions(-)
+
+commit 13eddfa2a1ca872dc70c9ec944fc0007921b8282
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-07 12:27:14 +0700
+
+    docs(hw6): refresh Git commit log
+
+ hw6/reports/GIT-COMMIT-LOG.txt | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+commit 2b209a928fe6e49e7f9efc6dc2ab65208791221d
 Author: Long2108 <vulong218205@gmail.com>
 Date:   2026-12-07 12:27:12 +0700
 
