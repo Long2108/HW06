@@ -1,4 +1,25 @@
-﻿commit 3a23df8398e906c6b4d29f4b367acae5ac00f7b2
+﻿commit 2b209a928fe6e49e7f9efc6dc2ab65208791221d
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-07 12:27:12 +0700
+
+    docs(hw6): embed Postman Desktop Console X-Student-Id screenshot
+
+ hw6/README.md                               |   8 +-
+ hw6/pdf/23120058_HW06_Main_Report.pdf       | 556 ++++++++++++++--------------
+ hw6/reports/HW06-REPORT.md                  |   3 +
+ hw6/reports/screenshots/postman-console.png | Bin 0 -> 268030 bytes
+ 4 files changed, 293 insertions(+), 274 deletions(-)
+
+commit 3ba835f6f5e5ec6940d71709583fe5b0b122874c
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-06 00:14:35 +0700
+
+    docs(hw6): update final Git commit log
+
+ hw6/reports/GIT-COMMIT-LOG.txt | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
+
+commit 3a23df8398e906c6b4d29f4b367acae5ac00f7b2
 Author: Long2108 <vulong218205@gmail.com>
 Date:   2026-12-06 00:14:35 +0700
 
