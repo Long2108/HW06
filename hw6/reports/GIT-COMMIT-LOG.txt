@@ -1,4 +1,23 @@
-﻿commit b0d38641f39422d9a3ab8999afeec85c991e6b85
+﻿commit 890c131d85aff1a5cd9fa46fe21958d50f349572
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-07 12:32:31 +0700
+
+    docs(hw6): remove temporary push instructions from CICD-REPORT
+
+ hw6/pdf/23120058_HW06_Main_Report.pdf | 295 +++++++++++++++++-----------------
+ hw6/reports/CICD-REPORT.md            |  15 --
+ 2 files changed, 146 insertions(+), 164 deletions(-)
+
+commit 71f2490bb0b6b67fd19b8a2f47b1910aba3aebd9
+Author: Long2108 <vulong218205@gmail.com>
+Date:   2026-12-07 12:29:56 +0700
+
+    docs(hw6): update final Git commit log with diagram
+
+ hw6/reports/GIT-COMMIT-LOG.txt | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+commit b0d38641f39422d9a3ab8999afeec85c991e6b85
 Author: Long2108 <vulong218205@gmail.com>
 Date:   2026-12-07 12:29:56 +0700
 
